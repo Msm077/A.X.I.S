@@ -11,7 +11,8 @@ namespace DBapplication
     public class DBManager
     {
 
-        static string DB_Connection_String = @"";
+        static string DB_Connection_String = "Data Source=DESKTOP-3341SA1\\DEV; Initial Catalog=AXIS; Integrated Security=True;"
+
 
         SqlConnection myConnection;
 
