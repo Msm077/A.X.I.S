@@ -16,14 +16,14 @@ namespace DBapplication
             dbMan = new DBManager();
         }
 
-       
+
         public void TerminateConnection()
         {
             dbMan.CloseConnection();
         }
 
 
-        
+
 
         public DataTable SelectAllSchools()
         {
@@ -111,12 +111,125 @@ namespace DBapplication
             return dbMan.ExecuteNonQuery(query);
         }
 
-      
+
 
         public int CountProjects()
         {
             string query = "SELECT COUNT(*) FROM PROJECT;";
             return (int)dbMan.ExecuteScalar(query);
+        }
+
+        public DataTable GetJudgeProjects(int judgeId)
+        {
+            string query = $@"
+        SELECT 
+            P.PID AS [Project ID],
+            P.Name AS [Project Name],
+            P.Team_ID AS [Team ID],
+            P.Field,
+            P.Type,
+            P.Description
+        FROM PROJECT P
+        INNER JOIN JUDGES J ON P.PID = J.PID
+        WHERE J.JID = {judgeId};";
+
+            return dbMan.ExecuteReader(query);
+        }
+        public int UpdateJudgeEvaluation(int judgeId, int projectId, decimal grade, string feedback, int rank)
+        {
+            string safeFeedback = feedback.Replace("'", "''");
+
+            string query = $@"
+        UPDATE JUDGES
+        SET Grade = {grade},
+            Feedback = '{safeFeedback}',
+            Rank = {rank}
+        WHERE JID = {judgeId} AND PID = {projectId};";
+
+            return dbMan.ExecuteNonQuery(query);
+        }
+        public DataTable GetJudgeTeams(int judgeId)
+        {
+            string query = $@"
+        SELECT 
+            T.Team_ID AS [Team ID],
+            T.Leader_SID AS [Leader ID],
+            P.Name AS [Project Name],
+            TR.Fname AS [Supervisor First Name],
+            TR.Lname AS [Supervisor Last Name],
+            TR.Email AS [Supervisor Email],
+            TR.Subject AS [Supervisor Subject]
+        FROM JUDGES J
+        INNER JOIN PROJECT P ON J.PID = P.PID
+        INNER JOIN TEAM T ON P.Team_ID = T.Team_ID
+        INNER JOIN TEACHER TR ON T.Supervisor_TID = TR.TID
+        WHERE J.JID = {judgeId};";
+
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetJudgeInfo(int judgeId)
+        {
+            string query = $@"
+        SELECT 
+            JID AS [Judge ID],
+            FName AS [First Name],
+            Lname AS [Supervisor First Name],
+            TR.Lname AS [Last Name],
+            Email ,
+            Field ,
+            Degree 
+        FROM JUDGE
+        WHERE JID = {judgeId};";
+
+            return dbMan.ExecuteReader(query);
+        }
+        public DataTable GetFullSchedule(int judgeId)
+        {
+            string query = $@"
+            SELECT 
+                S.Team_ID ,
+                S.Building,
+                S.Floor,
+                S.Hall_No AS ,
+                S.Date,
+                S.Time_Slot AS 
+            FROM SCHEDULE S
+            INNER JOIN JUDGE J ON S.JID = J.JID
+             WHERE J.JID = {judgeId};";
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+        public int UpdateJudgeInfo(int judgeId, string email, string field, string degree, string fname, string lname)
+        {
+            string emailVal = string.IsNullOrWhiteSpace(email) ? "NULL" : $"'{email.Replace("'", "''")}'";
+            string fieldVal = string.IsNullOrWhiteSpace(field) ? "NULL" : $"'{field.Replace("'", "''")}'";
+            string degreeVal = string.IsNullOrWhiteSpace(degree) ? "NULL" : $"'{degree.Replace("'", "''")}'";
+            string fnameVal = string.IsNullOrWhiteSpace(fname) ? "NULL" : $"'{fname.Replace("'", "''")}'";
+            string lnameVal = string.IsNullOrWhiteSpace(lname) ? "NULL" : $"'{lname.Replace("'", "''")}'";
+
+
+            string query = $@"
+        UPDATE JUDGE
+        SET Email = {emailVal},
+            Field = {fieldVal},
+            Degree = {degreeVal},
+            Fname={fnameVal},
+            Lname={lnameVal}
+        WHERE JID = {judgeId};";
+
+            return dbMan.ExecuteNonQuery(query);
+        }
+        public int AddJudgePhone(int judgeId, string phone)
+        {
+            string safePhone = phone.Replace("'", "''").Trim();
+
+            string query = $@"
+        INSERT INTO JUDGE_PHONE (JID, Phone)
+        VALUES ({judgeId}, '{safePhone}');";
+
+            return dbMan.ExecuteNonQuery(query);
         }
     }
 }
