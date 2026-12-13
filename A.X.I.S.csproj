@@ -141,8 +141,25 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AXISDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AXISDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Controller.cs" />
     <Compile Include="DBManager.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Judge.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Judge.Designer.cs">
+      <DependentUpon>Judge.cs</DependentUpon>
+    </Compile>
     <Compile Include="Guest.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -180,6 +197,8 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
+    <EmbeddedResource Include="Judge.resx">
+      <DependentUpon>Judge.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Organizer.resx">
       <DependentUpon>Organizer.cs</DependentUpon>
@@ -200,6 +219,17 @@
       <DependentUpon>Welcome.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="AXISDataSet.xsc">
+      <DependentUpon>AXISDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="AXISDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AXISDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="AXISDataSet.xss">
+      <DependentUpon>AXISDataSet.xsd</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
