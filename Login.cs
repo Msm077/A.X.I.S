@@ -1,21 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+using DBapplication;
+using System;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace A.X.I.S
 {
     public partial class Login : Form
     {
+        Controller controllerObj;
+
         public Login()
         {
             InitializeComponent();
+            controllerObj = new Controller();
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Login_FormClosing);
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -23,22 +21,46 @@ namespace A.X.I.S
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            // Check empty fields
             if (username == "" || password == "")
             {
-                MessageBox.Show("Please enter your username and password.",
+                MessageBox.Show("Please enter your username/email and password.",
                     "Missing Information",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-
                 return;
             }
 
-            // Temporary login until database connection
-            MessageBox.Show("Login button works!",
-                "A.X.I.S",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            DataTable userTable = controllerObj.AuthenticateUser(username, password);
+
+            if (userTable != null && userTable.Rows.Count > 0)
+            {
+                string role = userTable.Rows[0]["Role"].ToString();
+                string fname = userTable.Rows[0]["Fname"].ToString();
+
+                MessageBox.Show("Welcome back, " + fname + " (" + role + ")!",
+                    "A.X.I.S",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                if (role == "Organizer")
+                {
+                    Organizer organizer = new Organizer();
+                    organizer.Show();
+                }
+                else
+                {
+                    Guest guest = new Guest();
+                    guest.Show();
+                }
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Invalid credentials or account not found.",
+                    "Login Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btnGuest_Click(object sender, EventArgs e)
@@ -54,6 +76,10 @@ namespace A.X.I.S
             signup.Show();
             this.Hide();
         }
-    }
 
+        private void Login_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            controllerObj.TerminateConnection();
+        }
+    }
 }
