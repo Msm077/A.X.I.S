@@ -16,7 +16,7 @@ namespace A.X.I.S
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Students(1009));
+            Application.Run(new Welcome());
         }
     }
 }

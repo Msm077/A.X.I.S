@@ -1,0 +1,230 @@
+﻿namespace A.X.I.S
+{
+    partial class Admin
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.labelTitle = new System.Windows.Forms.Label();
+            this.grpAdd = new System.Windows.Forms.GroupBox();
+            this.lblNewName = new System.Windows.Forms.Label();
+            this.lblNewPassword = new System.Windows.Forms.Label();
+            this.lblConfirmNew = new System.Windows.Forms.Label();
+            this.txtNewName = new System.Windows.Forms.TextBox();
+            this.txtNewPassword = new System.Windows.Forms.TextBox();
+            this.txtConfirmNew = new System.Windows.Forms.TextBox();
+            this.btnAddAdmin = new System.Windows.Forms.Button();
+            this.grpPassword = new System.Windows.Forms.GroupBox();
+            this.lblOldPassword = new System.Windows.Forms.Label();
+            this.lblChangeNew = new System.Windows.Forms.Label();
+            this.lblChangeConfirm = new System.Windows.Forms.Label();
+            this.txtOldPassword = new System.Windows.Forms.TextBox();
+            this.txtChangeNew = new System.Windows.Forms.TextBox();
+            this.txtChangeConfirm = new System.Windows.Forms.TextBox();
+            this.btnChangePassword = new System.Windows.Forms.Button();
+            this.grpAdd.SuspendLayout();
+            this.grpPassword.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // labelTitle
+            // 
+            this.labelTitle.AutoSize = true;
+            this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.labelTitle.Location = new System.Drawing.Point(20, 15);
+            this.labelTitle.Name = "labelTitle";
+            this.labelTitle.Text = "Admin Panel";
+            // 
+            // grpAdd
+            // 
+            this.grpAdd.Controls.Add(this.lblNewName);
+            this.grpAdd.Controls.Add(this.lblNewPassword);
+            this.grpAdd.Controls.Add(this.lblConfirmNew);
+            this.grpAdd.Controls.Add(this.txtNewName);
+            this.grpAdd.Controls.Add(this.txtNewPassword);
+            this.grpAdd.Controls.Add(this.txtConfirmNew);
+            this.grpAdd.Controls.Add(this.btnAddAdmin);
+            this.grpAdd.Location = new System.Drawing.Point(20, 60);
+            this.grpAdd.Name = "grpAdd";
+            this.grpAdd.Size = new System.Drawing.Size(460, 180);
+            this.grpAdd.TabIndex = 0;
+            this.grpAdd.TabStop = false;
+            this.grpAdd.Text = "Add New Admin";
+            // 
+            // lblNewName
+            // 
+            this.lblNewName.AutoSize = true;
+            this.lblNewName.Location = new System.Drawing.Point(15, 35);
+            this.lblNewName.Name = "lblNewName";
+            this.lblNewName.Text = "Name";
+            // 
+            // lblNewPassword
+            // 
+            this.lblNewPassword.AutoSize = true;
+            this.lblNewPassword.Location = new System.Drawing.Point(15, 70);
+            this.lblNewPassword.Name = "lblNewPassword";
+            this.lblNewPassword.Text = "Password";
+            // 
+            // lblConfirmNew
+            // 
+            this.lblConfirmNew.AutoSize = true;
+            this.lblConfirmNew.Location = new System.Drawing.Point(15, 105);
+            this.lblConfirmNew.Name = "lblConfirmNew";
+            this.lblConfirmNew.Text = "Confirm Password";
+            // 
+            // txtNewName
+            // 
+            this.txtNewName.Location = new System.Drawing.Point(150, 32);
+            this.txtNewName.Name = "txtNewName";
+            this.txtNewName.Size = new System.Drawing.Size(280, 22);
+            this.txtNewName.TabIndex = 0;
+            // 
+            // txtNewPassword
+            // 
+            this.txtNewPassword.Location = new System.Drawing.Point(150, 67);
+            this.txtNewPassword.Name = "txtNewPassword";
+            this.txtNewPassword.Size = new System.Drawing.Size(280, 22);
+            this.txtNewPassword.TabIndex = 1;
+            this.txtNewPassword.UseSystemPasswordChar = true;
+            // 
+            // txtConfirmNew
+            // 
+            this.txtConfirmNew.Location = new System.Drawing.Point(150, 102);
+            this.txtConfirmNew.Name = "txtConfirmNew";
+            this.txtConfirmNew.Size = new System.Drawing.Size(280, 22);
+            this.txtConfirmNew.TabIndex = 2;
+            this.txtConfirmNew.UseSystemPasswordChar = true;
+            // 
+            // btnAddAdmin
+            // 
+            this.btnAddAdmin.Location = new System.Drawing.Point(150, 137);
+            this.btnAddAdmin.Name = "btnAddAdmin";
+            this.btnAddAdmin.Size = new System.Drawing.Size(120, 30);
+            this.btnAddAdmin.TabIndex = 3;
+            this.btnAddAdmin.Text = "Add Admin";
+            this.btnAddAdmin.UseVisualStyleBackColor = true;
+            this.btnAddAdmin.Click += new System.EventHandler(this.btnAddAdmin_Click);
+            // 
+            // grpPassword
+            // 
+            this.grpPassword.Controls.Add(this.lblOldPassword);
+            this.grpPassword.Controls.Add(this.lblChangeNew);
+            this.grpPassword.Controls.Add(this.lblChangeConfirm);
+            this.grpPassword.Controls.Add(this.txtOldPassword);
+            this.grpPassword.Controls.Add(this.txtChangeNew);
+            this.grpPassword.Controls.Add(this.txtChangeConfirm);
+            this.grpPassword.Controls.Add(this.btnChangePassword);
+            this.grpPassword.Location = new System.Drawing.Point(20, 255);
+            this.grpPassword.Name = "grpPassword";
+            this.grpPassword.Size = new System.Drawing.Size(460, 180);
+            this.grpPassword.TabIndex = 1;
+            this.grpPassword.TabStop = false;
+            this.grpPassword.Text = "Change My Password";
+            // 
+            // lblOldPassword
+            // 
+            this.lblOldPassword.AutoSize = true;
+            this.lblOldPassword.Location = new System.Drawing.Point(15, 35);
+            this.lblOldPassword.Name = "lblOldPassword";
+            this.lblOldPassword.Text = "Current Password";
+            // 
+            // lblChangeNew
+            // 
+            this.lblChangeNew.AutoSize = true;
+            this.lblChangeNew.Location = new System.Drawing.Point(15, 70);
+            this.lblChangeNew.Name = "lblChangeNew";
+            this.lblChangeNew.Text = "New Password";
+            // 
+            // lblChangeConfirm
+            // 
+            this.lblChangeConfirm.AutoSize = true;
+            this.lblChangeConfirm.Location = new System.Drawing.Point(15, 105);
+            this.lblChangeConfirm.Name = "lblChangeConfirm";
+            this.lblChangeConfirm.Text = "Confirm New Password";
+            // 
+            // txtOldPassword
+            // 
+            this.txtOldPassword.Location = new System.Drawing.Point(150, 32);
+            this.txtOldPassword.Name = "txtOldPassword";
+            this.txtOldPassword.Size = new System.Drawing.Size(280, 22);
+            this.txtOldPassword.TabIndex = 0;
+            this.txtOldPassword.UseSystemPasswordChar = true;
+            // 
+            // txtChangeNew
+            // 
+            this.txtChangeNew.Location = new System.Drawing.Point(150, 67);
+            this.txtChangeNew.Name = "txtChangeNew";
+            this.txtChangeNew.Size = new System.Drawing.Size(280, 22);
+            this.txtChangeNew.TabIndex = 1;
+            this.txtChangeNew.UseSystemPasswordChar = true;
+            // 
+            // txtChangeConfirm
+            // 
+            this.txtChangeConfirm.Location = new System.Drawing.Point(150, 102);
+            this.txtChangeConfirm.Name = "txtChangeConfirm";
+            this.txtChangeConfirm.Size = new System.Drawing.Size(280, 22);
+            this.txtChangeConfirm.TabIndex = 2;
+            this.txtChangeConfirm.UseSystemPasswordChar = true;
+            // 
+            // btnChangePassword
+            // 
+            this.btnChangePassword.Location = new System.Drawing.Point(150, 137);
+            this.btnChangePassword.Name = "btnChangePassword";
+            this.btnChangePassword.Size = new System.Drawing.Size(120, 30);
+            this.btnChangePassword.TabIndex = 3;
+            this.btnChangePassword.Text = "Change Password";
+            this.btnChangePassword.UseVisualStyleBackColor = true;
+            this.btnChangePassword.Click += new System.EventHandler(this.btnChangePassword_Click);
+            // 
+            // Admin
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(500, 455);
+            this.Controls.Add(this.labelTitle);
+            this.Controls.Add(this.grpAdd);
+            this.Controls.Add(this.grpPassword);
+            this.Name = "Admin";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | Admin";
+            this.grpAdd.ResumeLayout(false);
+            this.grpAdd.PerformLayout();
+            this.grpPassword.ResumeLayout(false);
+            this.grpPassword.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Label labelTitle;
+        private System.Windows.Forms.GroupBox grpAdd;
+        private System.Windows.Forms.Label lblNewName;
+        private System.Windows.Forms.Label lblNewPassword;
+        private System.Windows.Forms.Label lblConfirmNew;
+        private System.Windows.Forms.TextBox txtNewName;
+        private System.Windows.Forms.TextBox txtNewPassword;
+        private System.Windows.Forms.TextBox txtConfirmNew;
+        private System.Windows.Forms.Button btnAddAdmin;
+        private System.Windows.Forms.GroupBox grpPassword;
+        private System.Windows.Forms.Label lblOldPassword;
+        private System.Windows.Forms.Label lblChangeNew;
+        private System.Windows.Forms.Label lblChangeConfirm;
+        private System.Windows.Forms.TextBox txtOldPassword;
+        private System.Windows.Forms.TextBox txtChangeNew;
+        private System.Windows.Forms.TextBox txtChangeConfirm;
+        private System.Windows.Forms.Button btnChangePassword;
+    }
+}
