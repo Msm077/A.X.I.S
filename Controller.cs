@@ -753,11 +753,5 @@ namespace DBapplication
             return dbMan.ExecuteReader(query);
         }
 
-        public DataTable GetUnassigendTeams()
-        {
-            string query = @"SELECT T.TEAM_ID FROM TEAM T WHERE T.Supervisor_TID IS NULL;";
-            return dbMan.ExecuteReader(query);
-        }
-
     }
 }

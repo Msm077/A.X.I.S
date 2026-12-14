@@ -8,7 +8,7 @@ using System.Windows.Forms.DataVisualization.Charting;
 
 namespace A.X.I.S
 {
-    public class Reports : Form
+    public partial class Reports : Form
     {
         // title, query (first column = chart label), numeric column to chart
         static readonly string[,] List =
@@ -29,35 +29,21 @@ namespace A.X.I.S
         };
 
         readonly Controller controller = new Controller();
-        readonly ListBox menu = new ListBox { Left = 15, Top = 15, Width = 220, Height = 590, IntegralHeight = false };
-        readonly DataGridView grid = new DataGridView
-        {
-            Left = 250, Top = 15, Width = 735, Height = 250, ReadOnly = true, AllowUserToAddRows = false,
-            RowHeadersVisible = false, BackgroundColor = Color.White,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        };
-        readonly Chart chart = new Chart { Left = 250, Top = 280, Width = 735, Height = 325 };
 
         public Reports()
         {
-            Text = "A.X.I.S | Statistics Reports";
-            ClientSize = new Size(1000, 620);
-            Font = new Font("Segoe UI", 9F);
-            BackColor = Color.FromArgb(245, 247, 250);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen;
-
-            chart.ChartAreas.Add(new ChartArea());
-            chart.ChartAreas[0].AxisX.Interval = 1;
-            chart.ChartAreas[0].AxisX.MajorGrid.Enabled = false;
-            Controls.AddRange(new Control[] { menu, grid, chart });
-
-            for (int i = 0; i < List.GetLength(0); i++) menu.Items.Add(List[i, 0]);
-            menu.SelectedIndexChanged += (s, e) => ShowReport(menu.SelectedIndex);
-            Load += (s, e) => menu.SelectedIndex = 0;
-            FormClosed += (s, e) => controller.TerminateConnection();
+            InitializeComponent();
         }
+
+        private void Reports_Load(object sender, EventArgs e)
+        {
+            for (int i = 0; i < List.GetLength(0); i++) menu.Items.Add(List[i, 0]);
+            menu.SelectedIndex = 0;
+        }
+
+        private void menu_SelectedIndexChanged(object sender, EventArgs e) { ShowReport(menu.SelectedIndex); }
+        private void btnBack_Click(object sender, EventArgs e) { Close(); }
+        private void Reports_FormClosed(object sender, FormClosedEventArgs e) { controller.TerminateConnection(); }
 
         void ShowReport(int i)
         {

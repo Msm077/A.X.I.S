@@ -145,8 +145,14 @@
     <Compile Include="ManageData.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ManageData.Designer.cs">
+      <DependentUpon>ManageData.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports.Designer.cs">
+      <DependentUpon>Reports.cs</DependentUpon>
     </Compile>
     <Compile Include="Create Team.cs">
       <SubType>Form</SubType>

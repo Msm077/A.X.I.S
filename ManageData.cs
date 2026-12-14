@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace A.X.I.S
 {
-    public class ManageData : Form
+    public partial class ManageData : Form
     {
         // table name -> primary key columns
         static readonly string[,] Tables =
@@ -40,20 +40,6 @@ namespace A.X.I.S
 
         readonly Controller controller = new Controller();
         readonly int adminId;
-        readonly ComboBox cmbTable = new ComboBox { Left = 15, Top = 15, Width = 220, DropDownStyle = ComboBoxStyle.DropDownList };
-        readonly TextBox txtSearch = new TextBox { Left = 320, Top = 15, Width = 355 };
-        readonly DataGridView grid = new DataGridView
-        {
-            Left = 15, Top = 50, Width = 660, Height = 555, ReadOnly = true, MultiSelect = false,
-            AllowUserToAddRows = false, AllowUserToDeleteRows = false, RowHeadersVisible = false,
-            SelectionMode = DataGridViewSelectionMode.FullRowSelect, BackgroundColor = Color.White,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells
-        };
-        readonly FlowLayoutPanel fields = new FlowLayoutPanel
-        {
-            Left = 690, Top = 50, Width = 295, Height = 470, AutoScroll = true,
-            FlowDirection = FlowDirection.TopDown, WrapContents = false
-        };
         readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>();
         DataTable data;
         DataRow selected;
@@ -64,37 +50,35 @@ namespace A.X.I.S
 
         public ManageData(int aId)
         {
+            InitializeComponent();
             adminId = aId;
-            Text = "A.X.I.S | Manage Data";
-            ClientSize = new Size(1000, 620);
-            Font = new Font("Segoe UI", 9F);
-            BackColor = Color.FromArgb(245, 247, 250);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen;
-
-            Controls.AddRange(new Control[] { cmbTable, txtSearch, grid, fields,
-                new Label { Text = "Search", Left = 260, Top = 18, AutoSize = true } });
-            AddButton("Add", 690, 530, (s, e) => Save(false));
-            AddButton("Update", 840, 530, (s, e) => Save(true));
-            AddButton("Delete", 690, 570, (s, e) => Delete());
-            AddButton("Clear", 840, 570, (s, e) => ClearInputs());
-
-            for (int i = 0; i < Tables.GetLength(0); i++) cmbTable.Items.Add(Tables[i, 0]);
-            cmbTable.SelectedIndexChanged += (s, e) => { txtSearch.Clear(); LoadTable(); };
-            txtSearch.TextChanged += (s, e) => Filter();
-            grid.CellClick += (s, e) => { if (e.RowIndex >= 0) ShowRow(((DataRowView)grid.Rows[e.RowIndex].DataBoundItem).Row); };
-            Load += (s, e) => cmbTable.SelectedIndex = 0;
-            FormClosed += (s, e) => controller.TerminateConnection();
         }
 
-        void AddButton(string text, int x, int y, EventHandler click)
+        private void ManageData_Load(object sender, EventArgs e)
         {
-            var b = new Button { Text = text, Left = x, Top = y, Width = 145, Height = 34, FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(20, 35, 60), ForeColor = Color.White };
-            b.Click += click;
-            Controls.Add(b);
+            for (int i = 0; i < Tables.GetLength(0); i++) cmbTable.Items.Add(Tables[i, 0]);
+            cmbTable.SelectedIndex = 0;
         }
+
+        private void cmbTable_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtSearch.Clear();
+            LoadTable();
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e) { Filter(); }
+
+        private void grid_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) ShowRow(((DataRowView)grid.Rows[e.RowIndex].DataBoundItem).Row);
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e) { Save(false); }
+        private void btnUpdate_Click(object sender, EventArgs e) { Save(true); }
+        private void btnDelete_Click(object sender, EventArgs e) { Delete(); }
+        private void btnClear_Click(object sender, EventArgs e) { ClearInputs(); }
+        private void btnBack_Click(object sender, EventArgs e) { Close(); }
+        private void ManageData_FormClosed(object sender, FormClosedEventArgs e) { controller.TerminateConnection(); }
 
         void LoadTable()
         {

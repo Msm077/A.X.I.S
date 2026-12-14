@@ -37,6 +37,8 @@
             this.grpAdd.SuspendLayout();
             this.grpPassword.SuspendLayout();
             this.btnLogout = new System.Windows.Forms.Button();
+            this.btnManageData = new System.Windows.Forms.Button();
+            this.btnReports = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // labelTitle
@@ -247,6 +249,36 @@
             this.btnLogout.TabIndex = 99;
             this.btnLogout.Text = "Log out";
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            //
+            // btnManageData
+            //
+            this.btnManageData.Location = new System.Drawing.Point(20, 450);
+            this.btnManageData.Name = "btnManageData";
+            this.btnManageData.Size = new System.Drawing.Size(220, 40);
+            this.btnManageData.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnManageData.FlatAppearance.BorderSize = 0;
+            this.btnManageData.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManageData.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnManageData.ForeColor = System.Drawing.Color.White;
+            this.btnManageData.Text = "Manage Data";
+            this.btnManageData.UseVisualStyleBackColor = false;
+            this.btnManageData.Click += new System.EventHandler(this.btnManageData_Click);
+            this.btnManageData.TabIndex = 2;
+            //
+            // btnReports
+            //
+            this.btnReports.Location = new System.Drawing.Point(260, 450);
+            this.btnReports.Name = "btnReports";
+            this.btnReports.Size = new System.Drawing.Size(220, 40);
+            this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnReports.FlatAppearance.BorderSize = 0;
+            this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReports.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnReports.ForeColor = System.Drawing.Color.White;
+            this.btnReports.Text = "Statistics Reports";
+            this.btnReports.UseVisualStyleBackColor = false;
+            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
+            this.btnReports.TabIndex = 3;
             // 
             // Admin
             // 
@@ -257,11 +289,13 @@
             this.Text = "A.X.I.S | Admin";
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(500, 455);
+            this.ClientSize = new System.Drawing.Size(500, 505);
             this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.grpAdd);
             this.Controls.Add(this.grpPassword);
             this.Controls.Add(this.btnLogout);
+            this.Controls.Add(this.btnManageData);
+            this.Controls.Add(this.btnReports);
             this.Name = "Admin";
             this.grpAdd.ResumeLayout(false);
             this.grpAdd.PerformLayout();
@@ -292,5 +326,7 @@
         private System.Windows.Forms.TextBox txtChangeConfirm;
         private System.Windows.Forms.Button btnChangePassword;
         private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Button btnManageData;
+        private System.Windows.Forms.Button btnReports;
     }
 }
