@@ -11,8 +11,7 @@ namespace DBapplication
     public class DBManager
     {
 
-        static string DB_Connection_String = "Data Source=DESKTOP-3341SA1\\DEV; Initial Catalog=AXIS; Integrated Security=True;"
-
+        static string DB_Connection_String = "Data Source=haneen-lap;Initial Catalog=AXIS;Integrated Security=True";
 
         SqlConnection myConnection;
 
@@ -26,12 +25,12 @@ namespace DBapplication
                 // just for illustration when the database is opened, 
                 // this should NOT be shown in GUI to the user in the final application
                 // but we show it here only to make sure that the database is working
-                MessageBox.Show("Successfully connected to the database!");
+              
             }
             catch (Exception e)
             {
                 // this message should not appear to user in the final application
-                MessageBox.Show("An error occurred while connecting to the database!");
+               
             }
         }
 
