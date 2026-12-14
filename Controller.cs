@@ -432,14 +432,14 @@ namespace DBapplication
         public DataTable GetFullSchedule()
         {
             string query =
-                "SELECT DISTINCT S.Team_ID AS [Team], P.Name AS [Project], S.Building AS [Building], "
-              + "S.[Floor] AS [Floor], S.Hall_No AS [Hall], "
-              + "CONVERT(VARCHAR(10), S.[Date], 120) AS [Date], S.Time_Slot AS [Time], SC.Name AS [School] "
+                "SELECT DISTINCT S.Team_ID AS [Team], P.Name AS [Project], "
+              + "S.Building AS [Building], S.[Floor] AS [Floor], S.Hall_No AS [Hall], "
+              + "S.[Date] AS [Date], S.Time_Slot AS [Time], SC.Name AS [School] "
               + "FROM SCHEDULE S "
+              + "JOIN TEAM T ON T.Team_ID = S.Team_ID "
+              + "JOIN STUDENT L ON L.SID = T.Leader_SID "
+              + "JOIN SCHOOL SC ON SC.CEEB = L.School_CEEB "
               + "LEFT JOIN PROJECT P ON P.Team_ID = S.Team_ID "
-              + "LEFT JOIN TEAM T ON T.Team_ID = S.Team_ID "
-              + "LEFT JOIN STUDENT LD ON LD.SID = T.Leader_SID "
-              + "LEFT JOIN SCHOOL SC ON SC.CEEB = LD.School_CEEB "
               + "ORDER BY [Date], [Time], [Team];";
             return dbMan.ExecuteReader(query);
         }
@@ -453,6 +453,84 @@ namespace DBapplication
               + "JOIN JUDGE J ON J.JID = S.JID "
               + "WHERE ST.SID = " + sid + " "
               + "ORDER BY J.JID;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetTeamsJudgesForTeacher(int tid)
+        {
+            string query =
+                "SELECT DISTINCT T.Team_ID, P.Name AS ProjectName, "
+              + "J.JID, J.Fname, J.Lname, J.Field, J.Email, J.Degree "
+              + "FROM TEAM T "
+              + "LEFT JOIN PROJECT P ON P.Team_ID = T.Team_ID "
+              + "LEFT JOIN SCHEDULE S ON S.Team_ID = T.Team_ID "
+              + "LEFT JOIN JUDGE J ON J.JID = S.JID "
+              + "WHERE T.Supervisor_TID = " + tid + " "
+              + "ORDER BY T.Team_ID, J.JID;";
+
+            DataTable raw = dbMan.ExecuteReader(query);
+            if (raw == null) return null;
+
+            DataTable result = new DataTable();
+            result.Columns.Add("Team", typeof(int));
+            result.Columns.Add("Project", typeof(string));
+            result.Columns.Add("Judge1", typeof(string));
+            result.Columns.Add("Judge2", typeof(string));
+            result.Columns.Add("Judge3", typeof(string));
+
+            DataRow current = null;
+            int currentTeam = -1;
+            int judgeCount = 0;
+
+            foreach (DataRow r in raw.Rows)
+            {
+                int team = Convert.ToInt32(r["Team_ID"]);
+
+                if (current == null || team != currentTeam)
+                {
+                    current = result.NewRow();
+                    current["Team"] = team;
+                    current["Project"] = r["ProjectName"].ToString();
+                    result.Rows.Add(current);
+                    currentTeam = team;
+                    judgeCount = 0;
+                }
+
+                if (r["JID"] != DBNull.Value && judgeCount < 3)
+                {
+                    judgeCount++;
+                    current["Judge" + judgeCount] =
+                        r["Fname"] + " " + r["Lname"] + Environment.NewLine
+                      + r["Field"] + Environment.NewLine
+                      + r["Email"] + Environment.NewLine
+                      + r["Degree"];
+                }
+            }
+
+            return result;
+        }
+
+        public int GetTeamIdOfStudent(int sid)
+        {
+            string query = "SELECT Team_ID FROM STUDENT WHERE SID = " + sid + ";";
+            object result = dbMan.ExecuteScalar(query);
+            if (result == null || result == DBNull.Value) return 0;
+            return Convert.ToInt32(result);
+        }
+
+        public bool IsLeader(int sid)
+        {
+            string query = "SELECT COUNT(*) FROM TEAM WHERE Leader_SID = " + sid + ";";
+            return (int)dbMan.ExecuteScalar(query) > 0;
+        }
+
+        public DataTable GetTeamMembers(int teamId)
+        {
+            string query =
+                "SELECT Fname + ' ' + Lname AS [Name], Email AS [Email] "
+              + "FROM STUDENT "
+              + "WHERE Team_ID = " + teamId + " "
+              + "ORDER BY SID;";
             return dbMan.ExecuteReader(query);
         }
 

@@ -41,6 +41,13 @@ namespace A.X.I.S
         private void button2_Click(object sender, EventArgs e)
         {
             DataTable dt = controllerObj.GetJudgeProjects(judgeId);
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                dataGridView1.DataSource = null;
+                MessageBox.Show("No records found.");
+                return;
+            }
+            dataGridView1.Columns["Project ID"].Visible = false;
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
             if (dataGridView1.Columns["Project ID"] != null)
@@ -67,6 +74,12 @@ namespace A.X.I.S
         private void button3_Click(object sender, EventArgs e)
         {
             DataTable dt = controllerObj.GetJudgeTeams(judgeId);
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                dataGridView1.DataSource = null;
+                MessageBox.Show("No records found.");
+                return;
+            }
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
             dataGridView1.Visible = true;

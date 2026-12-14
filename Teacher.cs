@@ -99,6 +99,12 @@ namespace A.X.I.S
         private void button3_Click(object sender, EventArgs e)
         {
             DataTable dt = controllerObj.GetTeacherTeams(teacherId);
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                dataGridView1.DataSource = null;
+                MessageBox.Show("No records found.");
+                return;
+            }
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
             dataGridView1.Visible = true;
