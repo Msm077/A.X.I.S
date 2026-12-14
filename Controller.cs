@@ -510,30 +510,6 @@ namespace DBapplication
             return result;
         }
 
-        public int GetTeamIdOfStudent(int sid)
-        {
-            string query = "SELECT Team_ID FROM STUDENT WHERE SID = " + sid + ";";
-            object result = dbMan.ExecuteScalar(query);
-            if (result == null || result == DBNull.Value) return 0;
-            return Convert.ToInt32(result);
-        }
-
-        public bool IsLeader(int sid)
-        {
-            string query = "SELECT COUNT(*) FROM TEAM WHERE Leader_SID = " + sid + ";";
-            return (int)dbMan.ExecuteScalar(query) > 0;
-        }
-
-        public DataTable GetTeamMembers(int teamId)
-        {
-            string query =
-                "SELECT Fname + ' ' + Lname AS [Name], Email AS [Email] "
-              + "FROM STUDENT "
-              + "WHERE Team_ID = " + teamId + " "
-              + "ORDER BY SID;";
-            return dbMan.ExecuteReader(query);
-        }
-
         public DataTable GetSupervisor(int sid)
         {
             string query =
@@ -773,28 +749,6 @@ namespace DBapplication
               + "INNER JOIN SCHEDULE S ON S.Team_ID = T.Team_ID "
               + "INNER JOIN JUDGE J ON J.JID = S.JID "
               + "WHERE T.Supervisor_TID = " + teacherId + " "
-              + "ORDER BY T.Team_ID;";
-            return dbMan.ExecuteReader(query);
-        }
-
-        // Exhibition schedule form (teacher): one row per team with up to 3 judges in Judge1..Judge3
-        public DataTable GetTeamsJudgesForTeacher(int teacherId)
-        {
-            string query =
-                "SELECT T.Team_ID AS [Team], P.Name AS [Project], "
-              + "MAX(CASE WHEN JD.rn = 1 THEN JD.FullName END) AS [Judge1], "
-              + "MAX(CASE WHEN JD.rn = 2 THEN JD.FullName END) AS [Judge2], "
-              + "MAX(CASE WHEN JD.rn = 3 THEN JD.FullName END) AS [Judge3] "
-              + "FROM TEAM T "
-              + "LEFT JOIN PROJECT P ON P.Team_ID = T.Team_ID "
-              + "LEFT JOIN ( "
-              + "    SELECT X.Team_ID, X.Fname + ' ' + X.Lname AS FullName, "
-              + "           ROW_NUMBER() OVER (PARTITION BY X.Team_ID ORDER BY X.JID) AS rn "
-              + "    FROM (SELECT DISTINCT S.Team_ID, J.JID, J.Fname, J.Lname "
-              + "          FROM SCHEDULE S INNER JOIN JUDGE J ON J.JID = S.JID) X "
-              + ") JD ON JD.Team_ID = T.Team_ID "
-              + "WHERE T.Supervisor_TID = " + teacherId + " "
-              + "GROUP BY T.Team_ID, P.Name "
               + "ORDER BY T.Team_ID;";
             return dbMan.ExecuteReader(query);
         }

@@ -276,9 +276,9 @@
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(16, 281);
+            this.button6.Location = new System.Drawing.Point(82, 308);
             this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(130, 24);
+            this.button6.Size = new System.Drawing.Size(130, 28);
             this.button6.TabIndex = 18;
             this.button6.Text = "submit judgement";
             this.button6.UseVisualStyleBackColor = false;
@@ -290,7 +290,7 @@
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(20, 273);
+            this.label9.Location = new System.Drawing.Point(20, 271);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(49, 20);
             this.label9.TabIndex = 20;
@@ -298,9 +298,12 @@
             // 
             // textBox5
             // 
-            this.textBox5.Location = new System.Drawing.Point(75, 237);
+            this.textBox5.Location = new System.Drawing.Point(82, 266);
+            this.textBox5.BackColor = System.Drawing.Color.White;
+            this.textBox5.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.textBox5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(100, 22);
+            this.textBox5.Size = new System.Drawing.Size(80, 27);
             this.textBox5.TabIndex = 19;
             // 
             // label10
@@ -309,7 +312,7 @@
             this.label10.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(180, 276);
+            this.label10.Location = new System.Drawing.Point(180, 271);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(144, 20);
             this.label10.TabIndex = 22;
@@ -317,9 +320,12 @@
             // 
             // textBox6
             // 
-            this.textBox6.Location = new System.Drawing.Point(318, 240);
+            this.textBox6.Location = new System.Drawing.Point(330, 266);
+            this.textBox6.BackColor = System.Drawing.Color.White;
+            this.textBox6.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.textBox6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(100, 27);
+            this.textBox6.Size = new System.Drawing.Size(240, 27);
             this.textBox6.TabIndex = 21;
             // 
             // label11
@@ -430,8 +436,11 @@
             // 
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(82, 228);
+            this.comboBox1.BackColor = System.Drawing.Color.White;
+            this.comboBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.comboBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 24);
+            this.comboBox1.Size = new System.Drawing.Size(220, 24);
             this.comboBox1.TabIndex = 32;
             this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
@@ -439,8 +448,10 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Location = new System.Drawing.Point(20, 231);
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(56, 16);
+            this.label7.Size = new System.Drawing.Size(56, 20);
             this.label7.TabIndex = 33;
             this.label7.Text = "Projects";
             // 
@@ -460,9 +471,9 @@
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // textBox5
             // 
-            this.textBox5.Location = new System.Drawing.Point(75, 237);
+            this.textBox5.Location = new System.Drawing.Point(82, 266);
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(100, 22);
+            this.textBox5.Size = new System.Drawing.Size(80, 27);
             this.textBox5.TabIndex = 19;
             // 
             // Judge

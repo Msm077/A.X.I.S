@@ -77,8 +77,7 @@ namespace A.X.I.S
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            new Login().Show();
-            this.Close();
+            Nav.Logout(this);
         }
     }
 }

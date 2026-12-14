@@ -62,7 +62,7 @@ namespace A.X.I.S
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            new Login().Show();
+            Nav.ShowLogin();
             this.Close();
         }
     }

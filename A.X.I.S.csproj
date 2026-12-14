@@ -177,6 +177,7 @@
     <Compile Include="Guest.Designer.cs">
       <DependentUpon>Guest.cs</DependentUpon>
     </Compile>
+    <Compile Include="Nav.cs" />
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
     </Compile>

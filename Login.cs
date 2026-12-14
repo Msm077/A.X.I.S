@@ -21,6 +21,13 @@ namespace A.X.I.S
             InitializeComponent();
         }
 
+        public void ResetFields()
+        {
+            txtUsername.Clear();
+            txtPassword.Clear();
+            txtUsername.Focus();
+        }
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();

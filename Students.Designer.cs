@@ -77,7 +77,7 @@
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(231, 37);
             this.button3.TabIndex = 15;
-            this.button3.Text = "View Exibtion Details";
+            this.button3.Text = "View Exhibition Details";
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // btnMyTeam
