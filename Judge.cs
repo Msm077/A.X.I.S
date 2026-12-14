@@ -23,12 +23,15 @@ namespace A.X.I.S
 
         private void Judge_Load(object sender, EventArgs e)
         {
-
+            DataTable dt = controllerObj.GetJudgeProjects(judgeId);
+            comboBox1.DataSource = dt;
+            comboBox1.DisplayMember = "Project Name";
+            comboBox1.ValueMember = "Project ID";     
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            DataTable dt = controllerObj.GetFullSchedule(judgeId);
+            DataTable dt = controllerObj.GetFullSchedule();
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
             dataGridView1.Visible = true;
@@ -38,6 +41,7 @@ namespace A.X.I.S
         private void button2_Click(object sender, EventArgs e)
         {
             DataTable dt = controllerObj.GetJudgeProjects(judgeId);
+            dataGridView1.Columns["Project ID"].Visible = false;
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
             dataGridView1.Visible = true;
@@ -78,7 +82,7 @@ namespace A.X.I.S
                 return;
             }
 
-            int selectedPid = Convert.ToInt32(dataGridView1.CurrentRow.Cells["Project ID"].Value);
+            int selectedPid = Convert.ToInt32(comboBox1.SelectedValue);
             int qty;
             if (!int.TryParse(textBox5.Text, out qty) || qty <= 0)
             {
@@ -170,6 +174,11 @@ namespace A.X.I.S
         private void button7_Click(object sender, EventArgs e)
         {
             dataGridView1.Visible = false;
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
