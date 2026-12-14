@@ -3,10 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Data;
+using System.Data.SqlClient;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace DBapplication
 {
+    public class AuthResult
+    {
+        public string Role;
+        public int Id;
+    }
+
     public class Controller
     {
         DBManager dbMan;
@@ -24,6 +32,49 @@ namespace DBapplication
 
 
 
+
+        public AuthResult Authenticate(string identifier, string password)
+        {
+            string[,] roles =
+            {
+                { "STUDENT",   "SID", "Email", "Student"   },
+                { "TEACHER",   "TID", "Email", "Teacher"   },
+                { "JUDGE",     "JID", "Email", "Judge"     },
+                { "ORGANIZER", "OID", "Name",  "Organizer" }
+            };
+
+            for (int i = 0; i < roles.GetLength(0); i++)
+            {
+                string query = "SELECT " + roles[i, 1] + " AS Id, PasswordHash FROM " + roles[i, 0] +
+                               " WHERE " + roles[i, 2] + " = @id;";
+                DataTable dt = dbMan.ExecuteReaderParam(query, new SqlParameter("@id", identifier));
+                if (dt == null) continue;
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    if (PasswordMatches(password, row["PasswordHash"] as string))
+                        return new AuthResult { Role = roles[i, 3], Id = Convert.ToInt32(row["Id"]) };
+                }
+            }
+            return null;
+        }
+
+        private static bool PasswordMatches(string password, string stored)
+        {
+            if (string.IsNullOrEmpty(stored)) return false;
+
+            if (stored.StartsWith("$2"))
+            {
+                try { return BCrypt.Net.BCrypt.Verify(password, stored); }
+                catch { return false; }
+            }
+
+            using (SHA256 sha = SHA256.Create())
+            {
+                string hex = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(password))).Replace("-", "");
+                return string.Equals(hex, stored, StringComparison.OrdinalIgnoreCase);
+            }
+        }
 
         public DataTable SelectAllSchools()
         {

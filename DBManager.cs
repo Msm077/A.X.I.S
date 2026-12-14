@@ -11,7 +11,7 @@ namespace DBapplication
     public class DBManager
     {
 
-        static string DB_Connection_String = "Data Source=DESKTOP-3341SA1\\DEV; Initial Catalog=AXIS; Integrated Security=True;";
+        static string DB_Connection_String = "Data Source=.;Initial Catalog=AXIS;Integrated Security=True";
 
 
         SqlConnection myConnection;
@@ -72,6 +72,29 @@ namespace DBapplication
             catch (Exception ex)
             {
                 // this message should not appear to user in the final application
+                MessageBox.Show(ex.Message);
+                return null;
+            }
+        }
+
+        public DataTable ExecuteReaderParam(string query, params SqlParameter[] parameters)
+        {
+            try
+            {
+                using (SqlCommand myCommand = new SqlCommand(query, myConnection))
+                {
+                    myCommand.Parameters.AddRange(parameters);
+                    using (SqlDataReader reader = myCommand.ExecuteReader())
+                    {
+                        if (!reader.HasRows) return null;
+                        DataTable dt = new DataTable();
+                        dt.Load(reader);
+                        return dt;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
                 MessageBox.Show(ex.Message);
                 return null;
             }

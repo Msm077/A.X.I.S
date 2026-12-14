@@ -14,7 +14,7 @@ namespace A.X.I.S
     public partial class Organizer: Form
     {
 
-        Controller controllerObj;
+        Controller controllerObj = new Controller();
 
         public Organizer()
         {
