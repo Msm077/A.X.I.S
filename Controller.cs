@@ -60,6 +60,22 @@ namespace DBapplication
             return null;
         }
 
+        public int InsertStudent(int sid, string fname, string lname, int age, string email, string password, string grade, string governorate, string street, string ceeb)
+        {
+            string hash = BCrypt.Net.BCrypt.HashPassword(password);
+            string query = "INSERT INTO STUDENT (SID, Fname, Lname, Age, Email, PasswordHash, Grade, Governorate, Street, School_CEEB) VALUES (" +
+                           sid + ", '" + fname.Replace("'", "''") + "', '" + lname.Replace("'", "''") + "', " + age + ", '" +
+                           email.Replace("'", "''") + "', '" + hash + "', '" + grade.Replace("'", "''") + "', '" +
+                           governorate.Replace("'", "''") + "', '" + street.Replace("'", "''") + "', '" + ceeb.Replace("'", "''") + "');";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public int InsertStudentPhone(int sid, string phone)
+        {
+            string query = "INSERT INTO STUDENT_PHONE (SID, Phone) VALUES (" + sid + ", '" + phone.Replace("'", "''") + "');";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
         public int AddAdmin(string name, string password)
         {
             string safeName = name.Replace("'", "''");

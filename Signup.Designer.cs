@@ -53,6 +53,8 @@ namespace A.X.I.S
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.cmbSchool = new System.Windows.Forms.ComboBox();
             this.labelTitle = new System.Windows.Forms.Label();
             this.btnSignup = new System.Windows.Forms.Button();
             this.btnLogin = new System.Windows.Forms.Button();
@@ -119,7 +121,7 @@ namespace A.X.I.S
             // 
             this.txtStreet.Location = new System.Drawing.Point(100, 495);
             this.txtStreet.Name = "txtStreet";
-            this.txtStreet.Size = new System.Drawing.Size(700, 22);
+            this.txtStreet.Size = new System.Drawing.Size(320, 22);
             this.txtStreet.TabIndex = 9;
             // 
             // txtPassword
@@ -127,7 +129,7 @@ namespace A.X.I.S
             this.txtPassword.Location = new System.Drawing.Point(100, 585);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(320, 22);
-            this.txtPassword.TabIndex = 10;
+            this.txtPassword.TabIndex = 11;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
             // txtConfirmPassword
@@ -135,8 +137,28 @@ namespace A.X.I.S
             this.txtConfirmPassword.Location = new System.Drawing.Point(480, 585);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.Size = new System.Drawing.Size(320, 22);
-            this.txtConfirmPassword.TabIndex = 11;
+            this.txtConfirmPassword.TabIndex = 12;
             this.txtConfirmPassword.UseSystemPasswordChar = true;
+            // 
+            // cmbSchool
+            // 
+            this.cmbSchool.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSchool.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbSchool.Location = new System.Drawing.Point(480, 493);
+            this.cmbSchool.Name = "cmbSchool";
+            this.cmbSchool.Size = new System.Drawing.Size(320, 28);
+            this.cmbSchool.TabIndex = 10;
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.label12.Location = new System.Drawing.Point(480, 465);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(64, 23);
+            this.label12.TabIndex = 26;
+            this.label12.Text = "School";
             // 
             // label1
             // 
@@ -283,6 +305,7 @@ namespace A.X.I.S
             this.btnSignup.TabIndex = 23;
             this.btnSignup.Text = "CREATE ACCOUNT";
             this.btnSignup.UseVisualStyleBackColor = false;
+            this.btnSignup.Click += new System.EventHandler(this.btnSignup_Click);
             // 
             // btnLogin
             // 
@@ -295,6 +318,7 @@ namespace A.X.I.S
             this.btnLogin.Size = new System.Drawing.Size(320, 35);
             this.btnLogin.TabIndex = 24;
             this.btnLogin.Text = "Already have an account? Log in";
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // btnGuest
             // 
@@ -309,6 +333,7 @@ namespace A.X.I.S
             this.btnGuest.TabIndex = 25;
             this.btnGuest.Text = "Continue as Guest";
             this.btnGuest.UseVisualStyleBackColor = false;
+            this.btnGuest.Click += new System.EventHandler(this.btnGuest_Click);
             // 
             // Signup
             // 
@@ -339,12 +364,15 @@ namespace A.X.I.S
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.label11);
+            this.Controls.Add(this.label12);
+            this.Controls.Add(this.cmbSchool);
             this.Controls.Add(this.btnSignup);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.btnGuest);
             this.Name = "Signup";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "A.X.I.S | Sign Up";
+            this.Load += new System.EventHandler(this.Signup_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -377,6 +405,8 @@ namespace A.X.I.S
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.ComboBox cmbSchool;
         private System.Windows.Forms.Label labelTitle;
 
         private System.Windows.Forms.Button btnSignup;
