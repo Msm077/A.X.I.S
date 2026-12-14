@@ -617,33 +617,37 @@ namespace DBapplication
         }
 
         public int CreateTeam(int leaderSid, List<int> memberSids, string notes,
-                              string name, string field, string type, string description)
+                       string name, string field, string type, string description)
         {
-            string ids = leaderSid + ", " + string.Join(", ", memberSids);
+            string ids = leaderSid.ToString();
+            if (memberSids.Count > 0) ids += ", " + string.Join(", ", memberSids);
             int count = memberSids.Count + 1;
 
-            string query =
-                "SET XACT_ABORT ON; "
-              + "BEGIN TRANSACTION; "
-              + "DECLARE @team INT = (SELECT ISNULL(MAX(Team_ID), 0) + 1 FROM TEAM WITH (UPDLOCK, HOLDLOCK)); "
-              + "DECLARE @pid INT = (SELECT ISNULL(MAX(PID), 0) + 1 FROM PROJECT WITH (UPDLOCK, HOLDLOCK)); "
-              + "DECLARE @ceeb CHAR(6) = (SELECT School_CEEB FROM STUDENT WHERE SID = " + leaderSid + "); "
-              + "INSERT INTO TEAM (Team_ID, Leader_SID, Notes) "
-              + "VALUES (@team, " + leaderSid + ", " + SqlText(notes) + "); "
-              + "UPDATE STUDENT SET Team_ID = @team "
-              + "WHERE SID IN (" + ids + ") AND Team_ID IS NULL AND School_CEEB = @ceeb; "
-              + "IF @@ROWCOUNT = " + count + " "
-              + "BEGIN "
-              + "INSERT INTO PROJECT (PID, Name, Field, Type, Team_ID, Description) "
-              + "VALUES (@pid, " + SqlText(name) + ", " + SqlText(field) + ", " + SqlText(type)
-              + ", @team, " + SqlText(description) + "); "
-              + "COMMIT; SELECT @team; "
-              + "END "
-              + "ELSE BEGIN ROLLBACK; SELECT 0; END";
+            string checkQuery = "SELECT COUNT(*) FROM STUDENT WHERE SID IN (" + ids + ") AND Team_ID IS NULL "
+                              + "AND School_CEEB = (SELECT School_CEEB FROM STUDENT WHERE SID = " + leaderSid + ");";
+            if (Convert.ToInt32(dbMan.ExecuteScalar(checkQuery)) != count) return 0;
 
-            object result = dbMan.ExecuteScalar(query);
-            if (result == null || result == DBNull.Value) return 0;
-            return Convert.ToInt32(result);
+            int teamId = Convert.ToInt32(dbMan.ExecuteScalar("SELECT ISNULL(MAX(Team_ID), 0) + 1 FROM TEAM;"));
+            int projectId = Convert.ToInt32(dbMan.ExecuteScalar("SELECT ISNULL(MAX(PID), 0) + 1 FROM PROJECT;"));
+
+            string teamQuery = "INSERT INTO TEAM (Team_ID, Leader_SID, Notes) VALUES ("
+                             + teamId + ", " + leaderSid + ", " + SqlText(notes) + ");";
+            if (dbMan.ExecuteNonQuery(teamQuery) == 0) return 0;
+
+            string studentQuery = "UPDATE STUDENT SET Team_ID = " + teamId + " WHERE SID IN (" + ids + ");";
+            string projectQuery = "INSERT INTO PROJECT (PID, Name, Field, Type, Team_ID, Description) VALUES ("
+                                + projectId + ", " + SqlText(name) + ", " + SqlText(field) + ", " + SqlText(type) + ", "
+                                + teamId + ", " + SqlText(description) + ");";
+
+            if (dbMan.ExecuteNonQuery(studentQuery) == 0 || dbMan.ExecuteNonQuery(projectQuery) == 0)
+            {
+                dbMan.ExecuteNonQuery("UPDATE STUDENT SET Team_ID = NULL WHERE Team_ID = " + teamId + ";");
+                dbMan.ExecuteNonQuery("DELETE FROM PROJECT WHERE Team_ID = " + teamId + ";");
+                dbMan.ExecuteNonQuery("DELETE FROM TEAM WHERE Team_ID = " + teamId + ";");
+                return 0;
+            }
+
+            return teamId;
         }
 
         private static string SqlText(string value)
