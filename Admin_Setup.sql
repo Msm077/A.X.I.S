@@ -1,0 +1,13 @@
+USE AXIS;
+GO
+
+CREATE TABLE ADMIN (
+    AID          INT           IDENTITY(1,1) PRIMARY KEY,
+    Name         VARCHAR(60)   NOT NULL UNIQUE,
+    PasswordHash VARCHAR(255)  NOT NULL
+);
+GO
+
+INSERT INTO ADMIN (Name, PasswordHash) VALUES
+('admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9');
+GO

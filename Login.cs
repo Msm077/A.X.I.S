@@ -64,6 +64,10 @@ namespace A.X.I.S
                     next = new Organizer();
                     break;
 
+                case "Admin":
+                    next = new Admin(user.Id);
+                    break;
+
                 case "Student":
                 case "Teacher":
                     MessageBox.Show("Welcome! The " + user.Role + " portal is coming soon.",

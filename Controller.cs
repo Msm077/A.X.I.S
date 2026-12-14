@@ -40,7 +40,8 @@ namespace DBapplication
                 { "STUDENT",   "SID", "Email", "Student"   },
                 { "TEACHER",   "TID", "Email", "Teacher"   },
                 { "JUDGE",     "JID", "Email", "Judge"     },
-                { "ORGANIZER", "OID", "Name",  "Organizer" }
+                { "ORGANIZER", "OID", "Name",  "Organizer" },
+                { "ADMIN",     "AID", "Name",  "Admin"     }
             };
 
             for (int i = 0; i < roles.GetLength(0); i++)
@@ -57,6 +58,24 @@ namespace DBapplication
                 }
             }
             return null;
+        }
+
+        public int AddAdmin(string name, string password)
+        {
+            string safeName = name.Replace("'", "''");
+            string hash = BCrypt.Net.BCrypt.HashPassword(password);
+            string query = "INSERT INTO ADMIN (Name, PasswordHash) VALUES ('" + safeName + "', '" + hash + "');";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public int ChangeAdminPassword(int adminId, string oldPassword, string newPassword)
+        {
+            DataTable dt = dbMan.ExecuteReader("SELECT PasswordHash FROM ADMIN WHERE AID = " + adminId + ";");
+            if (dt == null || !PasswordMatches(oldPassword, dt.Rows[0]["PasswordHash"] as string)) return 0;
+
+            string hash = BCrypt.Net.BCrypt.HashPassword(newPassword);
+            string query = "UPDATE ADMIN SET PasswordHash = '" + hash + "' WHERE AID = " + adminId + ";";
+            return dbMan.ExecuteNonQuery(query);
         }
 
         private static bool PasswordMatches(string password, string stored)
