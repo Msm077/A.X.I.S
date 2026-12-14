@@ -60,19 +60,101 @@ namespace DBapplication
             return null;
         }
 
+        public DataTable GetProjectList()
+        {
+            return dbMan.ExecuteReader("SELECT PID, Name FROM PROJECT ORDER BY Name;");
+        }
+
+        public DataTable GetJudgeList()
+        {
+            return dbMan.ExecuteReader("SELECT JID, Fname + ' ' + Lname AS FullName FROM JUDGE ORDER BY Fname;");
+        }
+
+        public DataTable GetTeamList()
+        {
+            string query = "SELECT T.Team_ID, 'Team ' + CAST(T.Team_ID AS VARCHAR(10)) + ' - ' + P.Name AS TeamName " +
+                           "FROM TEAM T INNER JOIN PROJECT P ON P.Team_ID = T.Team_ID ORDER BY T.Team_ID;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetHallList()
+        {
+            string query = "SELECT Building, [Floor], Hall_No, Building + ' - Floor ' + CAST([Floor] AS VARCHAR(10)) + ' - ' + Hall_No AS HallName " +
+                           "FROM HALL ORDER BY Building, [Floor], Hall_No;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetOrganizerList()
+        {
+            return dbMan.ExecuteReader("SELECT OID, Name FROM ORGANIZER ORDER BY Name;");
+        }
+
+        public DataTable GetJudgeAssignments()
+        {
+            string query = "SELECT P.Name AS [Project], J.Fname + ' ' + J.Lname AS [Judge], JS.Grade, JS.[Rank] " +
+                           "FROM JUDGES JS INNER JOIN PROJECT P ON JS.PID = P.PID INNER JOIN JUDGE J ON JS.JID = J.JID " +
+                           "ORDER BY P.Name, J.Fname;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetScheduleDetails()
+        {
+            string query = "SELECT S.Team_ID AS [Team], P.Name AS [Project], J.Fname + ' ' + J.Lname AS [Judge], " +
+                           "S.Building, S.[Floor], S.Hall_No AS [Hall], CONVERT(VARCHAR(10), S.[Date], 120) AS [Date], S.Time_Slot AS [Time Slot] " +
+                           "FROM SCHEDULE S INNER JOIN JUDGE J ON S.JID = J.JID INNER JOIN PROJECT P ON P.Team_ID = S.Team_ID " +
+                           "ORDER BY S.[Date], S.Time_Slot, S.Team_ID;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public int AddSchedule(int teamId, int judgeId, string building, int floor, string hallNo, DateTime date, string timeSlot)
+        {
+            string query = "INSERT INTO SCHEDULE (Team_ID, JID, Building, [Floor], Hall_No, [Date], Time_Slot) VALUES (" +
+                           teamId + ", " + judgeId + ", '" + building.Replace("'", "''") + "', " + floor + ", '" +
+                           hallNo.Replace("'", "''") + "', '" + date.ToString("yyyy-MM-dd") + "', '" + timeSlot.Replace("'", "''") + "');";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public int DeleteSchedule(int teamId, int judgeId, string building, int floor, string hallNo)
+        {
+            string query = "DELETE FROM SCHEDULE WHERE Team_ID = " + teamId + " AND JID = " + judgeId +
+                           " AND Building = '" + building.Replace("'", "''") + "' AND [Floor] = " + floor +
+                           " AND Hall_No = '" + hallNo.Replace("'", "''") + "';";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public DataTable GetPreparations()
+        {
+            string query = "SELECT O.Name AS [Organizer], PR.Building, PR.[Floor], PR.Hall_No AS [Hall] " +
+                           "FROM PREPARE PR INNER JOIN ORGANIZER O ON PR.OID = O.OID " +
+                           "ORDER BY PR.Building, PR.[Floor], PR.Hall_No, O.Name;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public int AddPreparation(int organizerId, string building, int floor, string hallNo)
+        {
+            string query = "INSERT INTO PREPARE (Building, [Floor], Hall_No, OID) VALUES ('" + building.Replace("'", "''") + "', " +
+                           floor + ", '" + hallNo.Replace("'", "''") + "', " + organizerId + ");";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public int DeletePreparation(int organizerId, string building, int floor, string hallNo)
+        {
+            string query = "DELETE FROM PREPARE WHERE OID = " + organizerId + " AND Building = '" + building.Replace("'", "''") +
+                           "' AND [Floor] = " + floor + " AND Hall_No = '" + hallNo.Replace("'", "''") + "';";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
         public int InsertStudent(int sid, string fname, string lname, int age, string email, string password, string grade, string governorate, string street, string ceeb)
         {
             string hash = BCrypt.Net.BCrypt.HashPassword(password);
-            string query = "INSERT INTO STUDENT (SID, Fname, Lname, Age, Email, PasswordHash, Grade, Governorate, Street, School_CEEB) VALUES (" +
-                           sid + ", '" + fname.Replace("'", "''") + "', '" + lname.Replace("'", "''") + "', " + age + ", '" +
-                           email.Replace("'", "''") + "', '" + hash + "', '" + grade.Replace("'", "''") + "', '" +
-                           governorate.Replace("'", "''") + "', '" + street.Replace("'", "''") + "', '" + ceeb.Replace("'", "''") + "');";
+            string query = "INSERT INTO STUDENT (SID, Fname, Lname, Age, Email, PasswordHash, Grade, Governorate, Street, School_CEEB) "
+                + "Values (" + sid + ",'" + fname + "','" + lname + "'," + age + ",'" + email + "','" + hash + "','" + grade + "','" + governorate + "','" + street + "','" + ceeb + "');";
             return dbMan.ExecuteNonQuery(query);
         }
 
         public int InsertStudentPhone(int sid, string phone)
         {
-            string query = "INSERT INTO STUDENT_PHONE (SID, Phone) VALUES (" + sid + ", '" + phone.Replace("'", "''") + "');";
+            string query = "INSERT INTO STUDENT_PHONE (SID, Phone) Values (" + sid + ",'" + phone + "');";
             return dbMan.ExecuteNonQuery(query);
         }
 
