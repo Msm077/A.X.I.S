@@ -41,9 +41,10 @@ namespace A.X.I.S
         private void button2_Click(object sender, EventArgs e)
         {
             DataTable dt = controllerObj.GetJudgeProjects(judgeId);
-            dataGridView1.Columns["Project ID"].Visible = false;
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = dt;
+            if (dataGridView1.Columns["Project ID"] != null)
+                dataGridView1.Columns["Project ID"].Visible = false;
             dataGridView1.Visible = true;
             dataGridView1.Refresh();
         }
@@ -179,6 +180,12 @@ namespace A.X.I.S
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            new Login().Show();
+            this.Close();
         }
     }
 }

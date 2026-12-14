@@ -13,7 +13,7 @@ namespace A.X.I.S
 {
     public partial class Guest: Form
     {
-        Controller controllerObj;
+        Controller controllerObj = new Controller();
         public Guest()
         {
             InitializeComponent();
@@ -59,6 +59,11 @@ namespace A.X.I.S
         {
             controllerObj.TerminateConnection();
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            new Login().Show();
+            this.Close();
+        }
     }
 }
-

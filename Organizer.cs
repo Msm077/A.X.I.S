@@ -93,5 +93,11 @@ namespace A.X.I.S
         {
             controllerObj.TerminateConnection();
         }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            new Login().Show();
+            this.Close();
+        }
     }
 }

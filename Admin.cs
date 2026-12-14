@@ -74,5 +74,11 @@ namespace A.X.I.S
             txtChangeNew.Clear();
             txtChangeConfirm.Clear();
         }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            new Login().Show();
+            this.Close();
+        }
     }
 }

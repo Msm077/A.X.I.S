@@ -72,17 +72,20 @@ namespace A.X.I.S
                     next = new Students(user.Id);
                     break;
                 case "Teacher":
-                    MessageBox.Show("Welcome! The " + user.Role + " portal is coming soon.",
-                        "A.X.I.S",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    return;
+                    next = new Teacher(user.Id);
+                    break;
 
                 default:
                     return;
             }
 
-            next.FormClosed += (s, args) => Application.Exit();
+            next.FormClosed += (s, args) =>
+            {
+                
+                foreach (Form f in Application.OpenForms)
+                    if (f is Login && f.Visible) return;
+                Application.Exit();
+            };
             next.Show();
             this.Hide();
         }

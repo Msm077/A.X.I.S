@@ -36,6 +36,7 @@
             this.btnChangePassword = new System.Windows.Forms.Button();
             this.grpAdd.SuspendLayout();
             this.grpPassword.SuspendLayout();
+            this.btnLogout = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // labelTitle
@@ -232,6 +233,21 @@
             this.btnChangePassword.Text = "Change Password";
             this.btnChangePassword.Click += new System.EventHandler(this.btnChangePassword_Click);
             // 
+            // btnLogout
+            // 
+            this.btnLogout.BackColor = System.Drawing.Color.White;
+            this.btnLogout.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.Location = new System.Drawing.Point(388, 8);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(100, 32);
+            this.btnLogout.TabIndex = 99;
+            this.btnLogout.Text = "Log out";
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
             // Admin
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -245,6 +261,7 @@
             this.Controls.Add(this.labelTitle);
             this.Controls.Add(this.grpAdd);
             this.Controls.Add(this.grpPassword);
+            this.Controls.Add(this.btnLogout);
             this.Name = "Admin";
             this.grpAdd.ResumeLayout(false);
             this.grpAdd.PerformLayout();
@@ -274,5 +291,6 @@
         private System.Windows.Forms.TextBox txtChangeNew;
         private System.Windows.Forms.TextBox txtChangeConfirm;
         private System.Windows.Forms.Button btnChangePassword;
+        private System.Windows.Forms.Button btnLogout;
     }
 }

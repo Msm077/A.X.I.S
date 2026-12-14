@@ -32,6 +32,7 @@
             this.btnCreateTeam = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.btnMyTeam = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // button1
@@ -94,6 +95,21 @@
             this.btnMyTeam.Text = "My Team";
             this.btnMyTeam.Click += new System.EventHandler(this.button5_Click);
             // 
+            // btnLogout
+            // 
+            this.btnLogout.BackColor = System.Drawing.Color.White;
+            this.btnLogout.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.Location = new System.Drawing.Point(795, 8);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(100, 32);
+            this.btnLogout.TabIndex = 99;
+            this.btnLogout.Text = "Log out";
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
             // Students
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -108,6 +124,7 @@
             this.Controls.Add(this.button3);
             this.Controls.Add(this.btnCreateTeam);
             this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnLogout);
             this.Name = "Students";
             this.ResumeLayout(false);
 
@@ -119,5 +136,6 @@
         private System.Windows.Forms.Button btnCreateTeam;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button btnMyTeam;
+        private System.Windows.Forms.Button btnLogout;
     }
 }

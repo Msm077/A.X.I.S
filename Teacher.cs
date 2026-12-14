@@ -191,5 +191,11 @@ namespace A.X.I.S
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            new Login().Show();
+            this.Close();
+        }
     }
     }
