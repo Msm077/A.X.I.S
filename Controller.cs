@@ -15,7 +15,7 @@ namespace DBapplication
         public int Id;
     }
 
-    public class Controller
+    public partial class Controller
     {
         DBManager dbMan;
 
@@ -750,6 +750,12 @@ namespace DBapplication
               + "INNER JOIN JUDGE J ON J.JID = S.JID "
               + "WHERE T.Supervisor_TID = " + teacherId + " "
               + "ORDER BY T.Team_ID;";
+            return dbMan.ExecuteReader(query);
+        }
+
+        public DataTable GetUnassigendTeams()
+        {
+            string query = @"SELECT T.TEAM_ID FROM TEAM T WHERE T.Supervisor_TID IS NULL;";
             return dbMan.ExecuteReader(query);
         }
 

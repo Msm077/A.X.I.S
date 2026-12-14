@@ -107,6 +107,26 @@ namespace DBapplication
             }
         }
 
+        // Used by the admin forms: errors are thrown so the form can show the real reason
+        public DataTable Fill(string query)
+        {
+            using (SqlDataAdapter adapter = new SqlDataAdapter(query, myConnection))
+            {
+                DataTable dt = new DataTable();
+                adapter.Fill(dt);
+                return dt;
+            }
+        }
+
+        public int Execute(string query, params SqlParameter[] parameters)
+        {
+            using (SqlCommand command = new SqlCommand(query, myConnection))
+            {
+                command.Parameters.AddRange(parameters);
+                return command.ExecuteNonQuery();
+            }
+        }
+
         public void CloseConnection()
         {
             try

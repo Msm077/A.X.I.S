@@ -13,6 +13,20 @@ namespace A.X.I.S
         {
             InitializeComponent();
             adminId = aId;
+            ClientSize = new System.Drawing.Size(500, 505);
+            AddPortalButton("Manage Data", 20, () => new ManageData(adminId));
+            AddPortalButton("Statistics Reports", 260, () => new Reports());
+        }
+
+        private void AddPortalButton(string text, int x, Func<Form> open)
+        {
+            Button button = new Button
+            {
+                Text = text, Left = x, Top = 450, Width = 220, Height = 40, FlatStyle = FlatStyle.Flat,
+                BackColor = System.Drawing.Color.FromArgb(20, 35, 60), ForeColor = System.Drawing.Color.White
+            };
+            button.Click += (s, e) => { using (Form f = open()) f.ShowDialog(this); };
+            Controls.Add(button);
         }
 
         private void btnAddAdmin_Click(object sender, EventArgs e)
