@@ -11,23 +11,27 @@ namespace DBapplication
     public class DBManager
     {
 
-        static string DB_Connection_String = "Data Source=.;Initial Catalog=AXIS;Integrated Security=True";
+        static string DB_Connection_String = "Data Source=DESKTOP-3341SA1\\DEV; Initial Catalog=AXIS; Integrated Security=True;";
 
 
         SqlConnection myConnection;
-        Controller controllerObj;
+
         public DBManager()
         {
             myConnection = new SqlConnection(DB_Connection_String);
             try
             {
-                myConnection.Open(); 
+                myConnection.Open(); //Open a connection with the DB
 
-               
+                // just for illustration when the database is opened, 
+                // this should NOT be shown in GUI to the user in the final application
+                // but we show it here only to make sure that the database is working
+                MessageBox.Show("Successfully connected to the database!");
             }
             catch (Exception e)
             {
-                
+                // this message should not appear to user in the final application
+                MessageBox.Show("An error occurred while connecting to the database!");
             }
         }
 
@@ -40,7 +44,8 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-             
+                // this message should not appear to user in the final application
+                MessageBox.Show(ex.Message);
                 return 0;
             }
         }
@@ -66,7 +71,7 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-               
+                // this message should not appear to user in the final application
                 MessageBox.Show(ex.Message);
                 return null;
             }
@@ -81,7 +86,8 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-               
+                // this message should not appear to user in the final application
+                MessageBox.Show(ex.Message);
                 return 0;
             }
         }
@@ -94,6 +100,8 @@ namespace DBapplication
             }
             catch (Exception e)
             {
+                // this message should not appear to user in the final application
+                MessageBox.Show(e.Message);
             }
         }
 
