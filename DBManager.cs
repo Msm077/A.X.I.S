@@ -28,15 +28,11 @@ namespace DBapplication
                 // but we show it here only to make sure that the database is working
               
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                // this message should not appear to user in the final application
-               
-                myConnection.Open(); 
-            }
-            catch (Exception e)
-            {
-                
+                // retry once; if the database is still unreachable, stay silent here
+                try { myConnection.Open(); }
+                catch (Exception) { }
             }
         }
 

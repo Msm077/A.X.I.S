@@ -159,8 +159,6 @@
     <Compile Include="Admin.Designer.cs">
       <DependentUpon>Admin.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controller.cs" />
-    <Compile Include="DBManager.cs" />
     <Compile Include="Judge.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -210,6 +208,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Exhibition schedule.resx">
       <DependentUpon>Exhibition schedule.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="Signup.cs">
       <SubType>Form</SubType>
     </Compile>

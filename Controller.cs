@@ -5,7 +5,6 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Data.SqlClient;
-using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace DBapplication
@@ -312,7 +311,7 @@ namespace DBapplication
         UPDATE JUDGES
         SET Grade = {grade},
             Feedback = '{safeFeedback}',
-            Rank = {rank}
+            [Rank] = {rank}
         WHERE JID = {judgeId} AND PID = {projectId};";
 
             return dbMan.ExecuteNonQuery(query);
@@ -342,8 +341,7 @@ namespace DBapplication
         SELECT 
             JID AS [Judge ID],
             FName AS [First Name],
-            Lname AS [Supervisor First Name],
-            TR.Lname AS [Last Name],
+            Lname AS [Last Name],
             Email ,
             Field ,
             Degree 
@@ -359,9 +357,9 @@ namespace DBapplication
                 S.Team_ID ,
                 S.Building,
                 S.Floor,
-                S.Hall_No AS ,
+                S.Hall_No AS [Hall No],
                 S.Date,
-                S.Time_Slot AS 
+                S.Time_Slot AS [Time Slot]
             FROM SCHEDULE S
             INNER JOIN JUDGE J ON S.JID = J.JID
              WHERE J.JID = {judgeId};";
@@ -400,10 +398,6 @@ namespace DBapplication
 
             return dbMan.ExecuteNonQuery(query);
         }
-    }
-}
-
-
 
         public DataTable GetStudent(int sid)
         {
