@@ -270,11 +270,17 @@
             // 
             // button6
             // 
+            this.button6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.button6.FlatAppearance.BorderSize = 0;
+            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.button6.ForeColor = System.Drawing.Color.White;
             this.button6.Location = new System.Drawing.Point(16, 281);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(130, 24);
             this.button6.TabIndex = 18;
             this.button6.Text = "submit judgement";
+            this.button6.UseVisualStyleBackColor = false;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
             // label9
@@ -282,17 +288,26 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.label9.AutoSize = true;
             this.label9.Location = new System.Drawing.Point(20, 273);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(49, 20);
             this.label9.TabIndex = 20;
             this.label9.Text = "Grade";
             // 
+            // textBox5
+            // 
+            this.textBox5.Location = new System.Drawing.Point(75, 237);
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new System.Drawing.Size(100, 22);
+            this.textBox5.TabIndex = 19;
+            // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.label10.AutoSize = true;
             this.label10.Location = new System.Drawing.Point(180, 276);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(144, 20);
@@ -303,7 +318,7 @@
             // 
             this.textBox6.Location = new System.Drawing.Point(318, 240);
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(100, 22);
+            this.textBox6.Size = new System.Drawing.Size(100, 27);
             this.textBox6.TabIndex = 21;
             // 
             // label11
@@ -389,7 +404,7 @@
             this.button5.ForeColor = System.Drawing.Color.White;
             this.button5.Location = new System.Drawing.Point(28, 145);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(118, 23);
+            this.button5.Size = new System.Drawing.Size(147, 23);
             this.button5.TabIndex = 30;
             this.button5.Text = "Your Information";
             this.button5.UseVisualStyleBackColor = false;
