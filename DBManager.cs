@@ -13,7 +13,6 @@ namespace DBapplication
 
         static string DB_Connection_String = "Data Source=.;Initial Catalog=AXIS;Integrated Security=True";
 
-
         SqlConnection myConnection;
 
         public DBManager()
@@ -21,16 +20,11 @@ namespace DBapplication
             myConnection = new SqlConnection(DB_Connection_String);
             try
             {
-                myConnection.Open(); //Open a connection with the DB
+                myConnection.Open();
 
-                // just for illustration when the database is opened, 
-                // this should NOT be shown in GUI to the user in the final application
-                // but we show it here only to make sure that the database is working
-              
             }
             catch (Exception)
             {
-                // retry once; if the database is still unreachable, stay silent here
                 try { myConnection.Open(); }
                 catch (Exception) { }
             }
@@ -45,7 +39,7 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-                
+
                 return 0;
             }
         }
@@ -71,7 +65,7 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-               
+
                 return null;
             }
         }
@@ -108,7 +102,7 @@ namespace DBapplication
             }
             catch (Exception ex)
             {
-                
+
                 return 0;
             }
         }
@@ -121,10 +115,9 @@ namespace DBapplication
             }
             catch (Exception e)
             {
-                
+
             }
         }
-
 
     }
 }
