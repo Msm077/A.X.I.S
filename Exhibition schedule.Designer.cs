@@ -27,6 +27,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dgvScheduleHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvScheduleAltStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvScheduleCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvTeamsHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvTeamsAltStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dateStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle teamsCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.dgvSchedule = new System.Windows.Forms.DataGridView();
@@ -56,6 +61,26 @@
             // 
             // dgvSchedule  (the whole exhibition schedule - everyone sees it)
             // 
+            dgvScheduleHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dgvScheduleHeaderStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvScheduleHeaderStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dgvScheduleHeaderStyle.ForeColor = System.Drawing.Color.White;
+            dgvScheduleHeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvScheduleHeaderStyle.SelectionForeColor = System.Drawing.Color.White;
+            dgvScheduleAltStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.dgvSchedule.AlternatingRowsDefaultCellStyle = dgvScheduleAltStyle;
+            this.dgvSchedule.BackgroundColor = System.Drawing.Color.White;
+            this.dgvSchedule.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvSchedule.ColumnHeadersDefaultCellStyle = dgvScheduleHeaderStyle;
+            this.dgvSchedule.EnableHeadersVisualStyles = false;
+            this.dgvSchedule.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(225)))), ((int)(((byte)(232)))));
+            this.dgvSchedule.RowHeadersVisible = false;
+            dgvScheduleCellStyle.BackColor = System.Drawing.Color.White;
+            dgvScheduleCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dgvScheduleCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvScheduleCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            dgvScheduleCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.dgvSchedule.DefaultCellStyle = dgvScheduleCellStyle;
             this.dgvSchedule.AllowUserToAddRows = false;
             this.dgvSchedule.AllowUserToDeleteRows = false;
             this.dgvSchedule.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -72,7 +97,6 @@
             this.dgvSchedule.Location = new System.Drawing.Point(7, 37);
             this.dgvSchedule.Name = "dgvSchedule";
             this.dgvSchedule.ReadOnly = true;
-            this.dgvSchedule.RowHeadersVisible = false;
             this.dgvSchedule.RowHeadersWidth = 62;
             this.dgvSchedule.RowTemplate.Height = 28;
             this.dgvSchedule.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -155,6 +179,20 @@
             // 
             // dgvTeams  (teacher only: supervised teams + their judges, hidden until "Show judges")
             // 
+            dgvTeamsHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dgvTeamsHeaderStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvTeamsHeaderStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dgvTeamsHeaderStyle.ForeColor = System.Drawing.Color.White;
+            dgvTeamsHeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvTeamsHeaderStyle.SelectionForeColor = System.Drawing.Color.White;
+            dgvTeamsAltStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.dgvTeams.AlternatingRowsDefaultCellStyle = dgvTeamsAltStyle;
+            this.dgvTeams.BackgroundColor = System.Drawing.Color.White;
+            this.dgvTeams.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvTeams.ColumnHeadersDefaultCellStyle = dgvTeamsHeaderStyle;
+            this.dgvTeams.EnableHeadersVisualStyles = false;
+            this.dgvTeams.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(225)))), ((int)(((byte)(232)))));
+            this.dgvTeams.RowHeadersVisible = false;
             this.dgvTeams.AllowUserToAddRows = false;
             this.dgvTeams.AllowUserToDeleteRows = false;
             this.dgvTeams.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -168,11 +206,15 @@
             this.colTmJudge3});
             teamsCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft;
             teamsCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            teamsCellStyle.BackColor = System.Drawing.Color.White;
+            teamsCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            teamsCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            teamsCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            teamsCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.dgvTeams.DefaultCellStyle = teamsCellStyle;
             this.dgvTeams.Location = new System.Drawing.Point(1115, 37);
             this.dgvTeams.Name = "dgvTeams";
             this.dgvTeams.ReadOnly = true;
-            this.dgvTeams.RowHeadersVisible = false;
             this.dgvTeams.RowHeadersWidth = 62;
             this.dgvTeams.RowTemplate.Height = 28;
             this.dgvTeams.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -227,38 +269,56 @@
             // 
             // btnWhoAreOurJudges  (student only)
             // 
+            this.btnWhoAreOurJudges.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnWhoAreOurJudges.FlatAppearance.BorderSize = 0;
+            this.btnWhoAreOurJudges.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnWhoAreOurJudges.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnWhoAreOurJudges.ForeColor = System.Drawing.Color.White;
+            this.btnWhoAreOurJudges.UseVisualStyleBackColor = false;
             this.btnWhoAreOurJudges.Location = new System.Drawing.Point(32, 612);
             this.btnWhoAreOurJudges.Name = "btnWhoAreOurJudges";
             this.btnWhoAreOurJudges.Size = new System.Drawing.Size(201, 37);
             this.btnWhoAreOurJudges.TabIndex = 1;
             this.btnWhoAreOurJudges.Text = "Who are our judges";
-            this.btnWhoAreOurJudges.UseVisualStyleBackColor = true;
             this.btnWhoAreOurJudges.Visible = false;
             this.btnWhoAreOurJudges.Click += new System.EventHandler(this.btnWhoAreOurJudges_Click);
             // 
             // btnShowJudges  (teacher only, same place as the student button)
             // 
+            this.btnShowJudges.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnShowJudges.FlatAppearance.BorderSize = 0;
+            this.btnShowJudges.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShowJudges.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnShowJudges.ForeColor = System.Drawing.Color.White;
+            this.btnShowJudges.UseVisualStyleBackColor = false;
             this.btnShowJudges.Location = new System.Drawing.Point(32, 612);
             this.btnShowJudges.Name = "btnShowJudges";
             this.btnShowJudges.Size = new System.Drawing.Size(201, 37);
             this.btnShowJudges.TabIndex = 2;
             this.btnShowJudges.Text = "Show judges";
-            this.btnShowJudges.UseVisualStyleBackColor = true;
             this.btnShowJudges.Visible = false;
             this.btnShowJudges.Click += new System.EventHandler(this.btnShowJudges_Click);
             // 
             // btnBack
             // 
+            this.btnBack.BackColor = System.Drawing.Color.White;
+            this.btnBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Location = new System.Drawing.Point(1007, 790);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(103, 31);
             this.btnBack.TabIndex = 3;
             this.btnBack.Text = "Back";
-            this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // lblJudge1  (student only: shown after "Who are our judges")
             // 
+            this.lblJudge1.BackColor = System.Drawing.Color.White;
+            this.lblJudge1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblJudge1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblJudge1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblJudge1.Location = new System.Drawing.Point(32, 665);
             this.lblJudge1.Name = "lblJudge1";
@@ -269,6 +329,9 @@
             // 
             // lblJudge2
             // 
+            this.lblJudge2.BackColor = System.Drawing.Color.White;
+            this.lblJudge2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblJudge2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblJudge2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblJudge2.Location = new System.Drawing.Point(352, 665);
             this.lblJudge2.Name = "lblJudge2";
@@ -279,6 +342,9 @@
             // 
             // lblJudge3
             // 
+            this.lblJudge3.BackColor = System.Drawing.Color.White;
+            this.lblJudge3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblJudge3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblJudge3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblJudge3.Location = new System.Drawing.Point(672, 665);
             this.lblJudge3.Name = "lblJudge3";
@@ -289,6 +355,11 @@
             // 
             // Exhibition_schedule
             // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | Exhibition Schedule";
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1125, 840);
@@ -300,11 +371,7 @@
             this.Controls.Add(this.btnShowJudges);
             this.Controls.Add(this.btnWhoAreOurJudges);
             this.Controls.Add(this.dgvSchedule);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
             this.Name = "Exhibition_schedule";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Exhibition Schedule";
             this.Load += new System.EventHandler(this.Exhibition_schedule_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSchedule)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeams)).EndInit();

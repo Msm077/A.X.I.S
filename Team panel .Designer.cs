@@ -27,6 +27,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dgvMembersHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvMembersAltStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dgvMembersCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTeamId = new System.Windows.Forms.Label();
             this.dgvMembers = new System.Windows.Forms.DataGridView();
             this.colMemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -64,8 +67,9 @@
             // 
             // lblTeamId
             // 
+            this.lblTeamId.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblTeamId.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.lblTeamId.AutoSize = true;
-            this.lblTeamId.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTeamId.Location = new System.Drawing.Point(20, 12);
             this.lblTeamId.Name = "lblTeamId";
             this.lblTeamId.Size = new System.Drawing.Size(119, 29);
@@ -74,6 +78,26 @@
             // 
             // dgvMembers
             // 
+            dgvMembersHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dgvMembersHeaderStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvMembersHeaderStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dgvMembersHeaderStyle.ForeColor = System.Drawing.Color.White;
+            dgvMembersHeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvMembersHeaderStyle.SelectionForeColor = System.Drawing.Color.White;
+            dgvMembersAltStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.dgvMembers.AlternatingRowsDefaultCellStyle = dgvMembersAltStyle;
+            this.dgvMembers.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMembers.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvMembers.ColumnHeadersDefaultCellStyle = dgvMembersHeaderStyle;
+            this.dgvMembers.EnableHeadersVisualStyles = false;
+            this.dgvMembers.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(225)))), ((int)(((byte)(232)))));
+            this.dgvMembers.RowHeadersVisible = false;
+            dgvMembersCellStyle.BackColor = System.Drawing.Color.White;
+            dgvMembersCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dgvMembersCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            dgvMembersCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            dgvMembersCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.dgvMembers.DefaultCellStyle = dgvMembersCellStyle;
             this.dgvMembers.AllowUserToAddRows = false;
             this.dgvMembers.AllowUserToDeleteRows = false;
             this.dgvMembers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -84,7 +108,6 @@
             this.dgvMembers.Location = new System.Drawing.Point(20, 50);
             this.dgvMembers.Name = "dgvMembers";
             this.dgvMembers.ReadOnly = true;
-            this.dgvMembers.RowHeadersVisible = false;
             this.dgvMembers.RowHeadersWidth = 62;
             this.dgvMembers.RowTemplate.Height = 28;
             this.dgvMembers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -110,16 +133,24 @@
             // 
             // btnShowSupervisor
             // 
+            this.btnShowSupervisor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnShowSupervisor.FlatAppearance.BorderSize = 0;
+            this.btnShowSupervisor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShowSupervisor.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnShowSupervisor.ForeColor = System.Drawing.Color.White;
+            this.btnShowSupervisor.UseVisualStyleBackColor = false;
             this.btnShowSupervisor.Location = new System.Drawing.Point(640, 50);
             this.btnShowSupervisor.Name = "btnShowSupervisor";
             this.btnShowSupervisor.Size = new System.Drawing.Size(240, 36);
             this.btnShowSupervisor.TabIndex = 2;
             this.btnShowSupervisor.Text = "Show supervisor info";
-            this.btnShowSupervisor.UseVisualStyleBackColor = true;
             this.btnShowSupervisor.Click += new System.EventHandler(this.btnShowSupervisor_Click);
             // 
             // lblSupervisor
             // 
+            this.lblSupervisor.BackColor = System.Drawing.Color.White;
+            this.lblSupervisor.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSupervisor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblSupervisor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblSupervisor.Location = new System.Drawing.Point(640, 95);
             this.lblSupervisor.Name = "lblSupervisor";
@@ -130,6 +161,8 @@
             // 
             // gbProject
             // 
+            this.gbProject.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.gbProject.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.gbProject.Controls.Add(this.btnEditProject);
             this.gbProject.Controls.Add(this.txtProjDesc);
             this.gbProject.Controls.Add(this.lblProjDesc);
@@ -148,16 +181,24 @@
             // 
             // btnEditProject
             // 
+            this.btnEditProject.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnEditProject.FlatAppearance.BorderSize = 0;
+            this.btnEditProject.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditProject.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnEditProject.ForeColor = System.Drawing.Color.White;
+            this.btnEditProject.UseVisualStyleBackColor = false;
             this.btnEditProject.Location = new System.Drawing.Point(190, 320);
             this.btnEditProject.Name = "btnEditProject";
             this.btnEditProject.Size = new System.Drawing.Size(200, 36);
             this.btnEditProject.TabIndex = 8;
             this.btnEditProject.Text = "Edit project details";
-            this.btnEditProject.UseVisualStyleBackColor = true;
             this.btnEditProject.Click += new System.EventHandler(this.btnEditProject_Click);
             // 
             // txtProjDesc
             // 
+            this.txtProjDesc.BackColor = System.Drawing.Color.White;
+            this.txtProjDesc.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtProjDesc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtProjDesc.Location = new System.Drawing.Point(190, 190);
             this.txtProjDesc.Multiline = true;
             this.txtProjDesc.Name = "txtProjDesc";
@@ -167,6 +208,8 @@
             // 
             // lblProjDesc
             // 
+            this.lblProjDesc.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblProjDesc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblProjDesc.AutoSize = true;
             this.lblProjDesc.Location = new System.Drawing.Point(20, 195);
             this.lblProjDesc.Name = "lblProjDesc";
@@ -176,6 +219,9 @@
             // 
             // txtProjType
             // 
+            this.txtProjType.BackColor = System.Drawing.Color.White;
+            this.txtProjType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtProjType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtProjType.Location = new System.Drawing.Point(190, 140);
             this.txtProjType.Name = "txtProjType";
             this.txtProjType.Size = new System.Drawing.Size(370, 26);
@@ -183,6 +229,8 @@
             // 
             // lblProjType
             // 
+            this.lblProjType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblProjType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblProjType.AutoSize = true;
             this.lblProjType.Location = new System.Drawing.Point(20, 145);
             this.lblProjType.Name = "lblProjType";
@@ -192,6 +240,9 @@
             // 
             // txtProjField
             // 
+            this.txtProjField.BackColor = System.Drawing.Color.White;
+            this.txtProjField.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtProjField.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtProjField.Location = new System.Drawing.Point(190, 90);
             this.txtProjField.Name = "txtProjField";
             this.txtProjField.Size = new System.Drawing.Size(370, 26);
@@ -199,6 +250,8 @@
             // 
             // lblProjField
             // 
+            this.lblProjField.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblProjField.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblProjField.AutoSize = true;
             this.lblProjField.Location = new System.Drawing.Point(20, 95);
             this.lblProjField.Name = "lblProjField";
@@ -208,6 +261,9 @@
             // 
             // txtProjName
             // 
+            this.txtProjName.BackColor = System.Drawing.Color.White;
+            this.txtProjName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtProjName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtProjName.Location = new System.Drawing.Point(190, 40);
             this.txtProjName.Name = "txtProjName";
             this.txtProjName.Size = new System.Drawing.Size(370, 26);
@@ -215,6 +271,8 @@
             // 
             // lblProjName
             // 
+            this.lblProjName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblProjName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblProjName.AutoSize = true;
             this.lblProjName.Location = new System.Drawing.Point(20, 45);
             this.lblProjName.Name = "lblProjName";
@@ -224,16 +282,24 @@
             // 
             // btnShowEvaluation
             // 
+            this.btnShowEvaluation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnShowEvaluation.FlatAppearance.BorderSize = 0;
+            this.btnShowEvaluation.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShowEvaluation.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnShowEvaluation.ForeColor = System.Drawing.Color.White;
+            this.btnShowEvaluation.UseVisualStyleBackColor = false;
             this.btnShowEvaluation.Location = new System.Drawing.Point(640, 250);
             this.btnShowEvaluation.Name = "btnShowEvaluation";
             this.btnShowEvaluation.Size = new System.Drawing.Size(300, 36);
             this.btnShowEvaluation.TabIndex = 5;
             this.btnShowEvaluation.Text = "Show evaluation and feedback";
-            this.btnShowEvaluation.UseVisualStyleBackColor = true;
             this.btnShowEvaluation.Click += new System.EventHandler(this.btnShowEvaluation_Click);
             // 
             // lblEval1
             // 
+            this.lblEval1.BackColor = System.Drawing.Color.White;
+            this.lblEval1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblEval1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblEval1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblEval1.Location = new System.Drawing.Point(640, 295);
             this.lblEval1.Name = "lblEval1";
@@ -244,6 +310,9 @@
             // 
             // lblEval2
             // 
+            this.lblEval2.BackColor = System.Drawing.Color.White;
+            this.lblEval2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblEval2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblEval2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblEval2.Location = new System.Drawing.Point(640, 411);
             this.lblEval2.Name = "lblEval2";
@@ -254,6 +323,9 @@
             // 
             // lblEval3
             // 
+            this.lblEval3.BackColor = System.Drawing.Color.White;
+            this.lblEval3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblEval3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblEval3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblEval3.Location = new System.Drawing.Point(640, 527);
             this.lblEval3.Name = "lblEval3";
@@ -264,6 +336,8 @@
             // 
             // gbLeader
             // 
+            this.gbLeader.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.gbLeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.gbLeader.Controls.Add(this.btnRemoveMember);
             this.gbLeader.Controls.Add(this.txtRemoveMember);
             this.gbLeader.Controls.Add(this.lblRemoveMember);
@@ -282,16 +356,24 @@
             // 
             // btnRemoveMember
             // 
+            this.btnRemoveMember.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnRemoveMember.FlatAppearance.BorderSize = 0;
+            this.btnRemoveMember.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRemoveMember.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRemoveMember.ForeColor = System.Drawing.Color.White;
+            this.btnRemoveMember.UseVisualStyleBackColor = false;
             this.btnRemoveMember.Location = new System.Drawing.Point(680, 146);
             this.btnRemoveMember.Name = "btnRemoveMember";
             this.btnRemoveMember.Size = new System.Drawing.Size(130, 34);
             this.btnRemoveMember.TabIndex = 7;
             this.btnRemoveMember.Text = "Remove member";
-            this.btnRemoveMember.UseVisualStyleBackColor = true;
             this.btnRemoveMember.Click += new System.EventHandler(this.btnRemoveMember_Click);
             // 
             // txtRemoveMember
             // 
+            this.txtRemoveMember.BackColor = System.Drawing.Color.White;
+            this.txtRemoveMember.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtRemoveMember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtRemoveMember.Location = new System.Drawing.Point(330, 150);
             this.txtRemoveMember.Name = "txtRemoveMember";
             this.txtRemoveMember.Size = new System.Drawing.Size(330, 26);
@@ -299,6 +381,8 @@
             // 
             // lblRemoveMember
             // 
+            this.lblRemoveMember.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRemoveMember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblRemoveMember.AutoSize = true;
             this.lblRemoveMember.Location = new System.Drawing.Point(20, 156);
             this.lblRemoveMember.Name = "lblRemoveMember";
@@ -308,16 +392,24 @@
             // 
             // btnAddMember
             // 
+            this.btnAddMember.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnAddMember.FlatAppearance.BorderSize = 0;
+            this.btnAddMember.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddMember.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddMember.ForeColor = System.Drawing.Color.White;
+            this.btnAddMember.UseVisualStyleBackColor = false;
             this.btnAddMember.Location = new System.Drawing.Point(680, 98);
             this.btnAddMember.Name = "btnAddMember";
             this.btnAddMember.Size = new System.Drawing.Size(130, 34);
             this.btnAddMember.TabIndex = 4;
             this.btnAddMember.Text = "Add member";
-            this.btnAddMember.UseVisualStyleBackColor = true;
             this.btnAddMember.Click += new System.EventHandler(this.btnAddMember_Click);
             // 
             // txtAddMember
             // 
+            this.txtAddMember.BackColor = System.Drawing.Color.White;
+            this.txtAddMember.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAddMember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtAddMember.Location = new System.Drawing.Point(330, 102);
             this.txtAddMember.Name = "txtAddMember";
             this.txtAddMember.Size = new System.Drawing.Size(330, 26);
@@ -326,6 +418,8 @@
             // 
             // lblAddMember
             // 
+            this.lblAddMember.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblAddMember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblAddMember.AutoSize = true;
             this.lblAddMember.Location = new System.Drawing.Point(20, 108);
             this.lblAddMember.Name = "lblAddMember";
@@ -335,6 +429,9 @@
             // 
             // lblNotes
             // 
+            this.lblNotes.BackColor = System.Drawing.Color.White;
+            this.lblNotes.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNotes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblNotes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblNotes.Location = new System.Drawing.Point(220, 32);
             this.lblNotes.Name = "lblNotes";
@@ -345,26 +442,41 @@
             // 
             // btnShowNotes
             // 
+            this.btnShowNotes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnShowNotes.FlatAppearance.BorderSize = 0;
+            this.btnShowNotes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShowNotes.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnShowNotes.ForeColor = System.Drawing.Color.White;
+            this.btnShowNotes.UseVisualStyleBackColor = false;
             this.btnShowNotes.Location = new System.Drawing.Point(20, 40);
             this.btnShowNotes.Name = "btnShowNotes";
             this.btnShowNotes.Size = new System.Drawing.Size(180, 36);
             this.btnShowNotes.TabIndex = 0;
             this.btnShowNotes.Text = "Show notes";
-            this.btnShowNotes.UseVisualStyleBackColor = true;
             this.btnShowNotes.Click += new System.EventHandler(this.btnShowNotes_Click);
             // 
             // btnBack
             // 
+            this.btnBack.BackColor = System.Drawing.Color.White;
+            this.btnBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Location = new System.Drawing.Point(1100, 815);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(100, 32);
             this.btnBack.TabIndex = 10;
             this.btnBack.Text = "Back";
-            this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // Team_panel
             // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | My Team";
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1230, 880);
@@ -379,11 +491,7 @@
             this.Controls.Add(this.btnShowSupervisor);
             this.Controls.Add(this.dgvMembers);
             this.Controls.Add(this.lblTeamId);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
             this.Name = "Team_panel";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "My Team";
             this.Load += new System.EventHandler(this.Team_panel_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).EndInit();
             this.gbProject.ResumeLayout(false);

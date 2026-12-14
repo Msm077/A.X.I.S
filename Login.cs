@@ -69,6 +69,8 @@ namespace A.X.I.S
                     break;
 
                 case "Student":
+                    next = new Students(user.Id);
+                    break;
                 case "Teacher":
                     MessageBox.Show("Welcome! The " + user.Role + " portal is coming soon.",
                         "A.X.I.S",

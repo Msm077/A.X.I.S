@@ -40,14 +40,17 @@
             // 
             // labelTitle
             // 
-            this.labelTitle.AutoSize = true;
             this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.labelTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.labelTitle.AutoSize = true;
             this.labelTitle.Location = new System.Drawing.Point(20, 15);
             this.labelTitle.Name = "labelTitle";
             this.labelTitle.Text = "Admin Panel";
             // 
             // grpAdd
             // 
+            this.grpAdd.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpAdd.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.grpAdd.Controls.Add(this.lblNewName);
             this.grpAdd.Controls.Add(this.lblNewPassword);
             this.grpAdd.Controls.Add(this.lblConfirmNew);
@@ -64,6 +67,8 @@
             // 
             // lblNewName
             // 
+            this.lblNewName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNewName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblNewName.AutoSize = true;
             this.lblNewName.Location = new System.Drawing.Point(15, 35);
             this.lblNewName.Name = "lblNewName";
@@ -71,6 +76,8 @@
             // 
             // lblNewPassword
             // 
+            this.lblNewPassword.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNewPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblNewPassword.AutoSize = true;
             this.lblNewPassword.Location = new System.Drawing.Point(15, 70);
             this.lblNewPassword.Name = "lblNewPassword";
@@ -78,6 +85,8 @@
             // 
             // lblConfirmNew
             // 
+            this.lblConfirmNew.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblConfirmNew.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblConfirmNew.AutoSize = true;
             this.lblConfirmNew.Location = new System.Drawing.Point(15, 105);
             this.lblConfirmNew.Name = "lblConfirmNew";
@@ -85,6 +94,9 @@
             // 
             // txtNewName
             // 
+            this.txtNewName.BackColor = System.Drawing.Color.White;
+            this.txtNewName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtNewName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtNewName.Location = new System.Drawing.Point(150, 32);
             this.txtNewName.Name = "txtNewName";
             this.txtNewName.Size = new System.Drawing.Size(280, 22);
@@ -92,6 +104,9 @@
             // 
             // txtNewPassword
             // 
+            this.txtNewPassword.BackColor = System.Drawing.Color.White;
+            this.txtNewPassword.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtNewPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtNewPassword.Location = new System.Drawing.Point(150, 67);
             this.txtNewPassword.Name = "txtNewPassword";
             this.txtNewPassword.Size = new System.Drawing.Size(280, 22);
@@ -100,6 +115,9 @@
             // 
             // txtConfirmNew
             // 
+            this.txtConfirmNew.BackColor = System.Drawing.Color.White;
+            this.txtConfirmNew.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtConfirmNew.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtConfirmNew.Location = new System.Drawing.Point(150, 102);
             this.txtConfirmNew.Name = "txtConfirmNew";
             this.txtConfirmNew.Size = new System.Drawing.Size(280, 22);
@@ -108,16 +126,23 @@
             // 
             // btnAddAdmin
             // 
+            this.btnAddAdmin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnAddAdmin.FlatAppearance.BorderSize = 0;
+            this.btnAddAdmin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddAdmin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddAdmin.ForeColor = System.Drawing.Color.White;
+            this.btnAddAdmin.UseVisualStyleBackColor = false;
             this.btnAddAdmin.Location = new System.Drawing.Point(150, 137);
             this.btnAddAdmin.Name = "btnAddAdmin";
             this.btnAddAdmin.Size = new System.Drawing.Size(120, 30);
             this.btnAddAdmin.TabIndex = 3;
             this.btnAddAdmin.Text = "Add Admin";
-            this.btnAddAdmin.UseVisualStyleBackColor = true;
             this.btnAddAdmin.Click += new System.EventHandler(this.btnAddAdmin_Click);
             // 
             // grpPassword
             // 
+            this.grpPassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.grpPassword.Controls.Add(this.lblOldPassword);
             this.grpPassword.Controls.Add(this.lblChangeNew);
             this.grpPassword.Controls.Add(this.lblChangeConfirm);
@@ -134,6 +159,8 @@
             // 
             // lblOldPassword
             // 
+            this.lblOldPassword.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblOldPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblOldPassword.AutoSize = true;
             this.lblOldPassword.Location = new System.Drawing.Point(15, 35);
             this.lblOldPassword.Name = "lblOldPassword";
@@ -141,6 +168,8 @@
             // 
             // lblChangeNew
             // 
+            this.lblChangeNew.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblChangeNew.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblChangeNew.AutoSize = true;
             this.lblChangeNew.Location = new System.Drawing.Point(15, 70);
             this.lblChangeNew.Name = "lblChangeNew";
@@ -148,6 +177,8 @@
             // 
             // lblChangeConfirm
             // 
+            this.lblChangeConfirm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblChangeConfirm.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblChangeConfirm.AutoSize = true;
             this.lblChangeConfirm.Location = new System.Drawing.Point(15, 105);
             this.lblChangeConfirm.Name = "lblChangeConfirm";
@@ -155,6 +186,9 @@
             // 
             // txtOldPassword
             // 
+            this.txtOldPassword.BackColor = System.Drawing.Color.White;
+            this.txtOldPassword.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtOldPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtOldPassword.Location = new System.Drawing.Point(150, 32);
             this.txtOldPassword.Name = "txtOldPassword";
             this.txtOldPassword.Size = new System.Drawing.Size(280, 22);
@@ -163,6 +197,9 @@
             // 
             // txtChangeNew
             // 
+            this.txtChangeNew.BackColor = System.Drawing.Color.White;
+            this.txtChangeNew.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtChangeNew.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtChangeNew.Location = new System.Drawing.Point(150, 67);
             this.txtChangeNew.Name = "txtChangeNew";
             this.txtChangeNew.Size = new System.Drawing.Size(280, 22);
@@ -171,6 +208,9 @@
             // 
             // txtChangeConfirm
             // 
+            this.txtChangeConfirm.BackColor = System.Drawing.Color.White;
+            this.txtChangeConfirm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtChangeConfirm.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtChangeConfirm.Location = new System.Drawing.Point(150, 102);
             this.txtChangeConfirm.Name = "txtChangeConfirm";
             this.txtChangeConfirm.Size = new System.Drawing.Size(280, 22);
@@ -179,16 +219,26 @@
             // 
             // btnChangePassword
             // 
+            this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnChangePassword.FlatAppearance.BorderSize = 0;
+            this.btnChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnChangePassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnChangePassword.ForeColor = System.Drawing.Color.White;
+            this.btnChangePassword.UseVisualStyleBackColor = false;
             this.btnChangePassword.Location = new System.Drawing.Point(150, 137);
             this.btnChangePassword.Name = "btnChangePassword";
             this.btnChangePassword.Size = new System.Drawing.Size(120, 30);
             this.btnChangePassword.TabIndex = 3;
             this.btnChangePassword.Text = "Change Password";
-            this.btnChangePassword.UseVisualStyleBackColor = true;
             this.btnChangePassword.Click += new System.EventHandler(this.btnChangePassword_Click);
             // 
             // Admin
             // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | Admin";
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(500, 455);
@@ -196,8 +246,6 @@
             this.Controls.Add(this.grpAdd);
             this.Controls.Add(this.grpPassword);
             this.Name = "Admin";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "A.X.I.S | Admin";
             this.grpAdd.ResumeLayout(false);
             this.grpAdd.PerformLayout();
             this.grpPassword.ResumeLayout(false);

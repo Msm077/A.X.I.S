@@ -49,8 +49,9 @@
             // 
             // label1
             // 
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.label1.Location = new System.Drawing.Point(149, 52);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(152, 29);
@@ -59,8 +60,9 @@
             // 
             // label2
             // 
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label2.Location = new System.Drawing.Point(77, 127);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(145, 25);
@@ -69,8 +71,9 @@
             // 
             // label3
             // 
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label3.Location = new System.Drawing.Point(77, 182);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(145, 25);
@@ -79,8 +82,9 @@
             // 
             // label4
             // 
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label4.Location = new System.Drawing.Point(77, 239);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(97, 25);
@@ -89,8 +93,9 @@
             // 
             // label5
             // 
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label5.Location = new System.Drawing.Point(77, 292);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(107, 25);
@@ -99,8 +104,9 @@
             // 
             // label6
             // 
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label6.Location = new System.Drawing.Point(77, 350);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(111, 25);
@@ -109,8 +115,9 @@
             // 
             // label7
             // 
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label7.Location = new System.Drawing.Point(77, 399);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(169, 25);
@@ -119,8 +126,9 @@
             // 
             // label8
             // 
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label8.Location = new System.Drawing.Point(77, 456);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(113, 25);
@@ -129,6 +137,9 @@
             // 
             // txtFname
             // 
+            this.txtFname.BackColor = System.Drawing.Color.White;
+            this.txtFname.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtFname.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtFname.Location = new System.Drawing.Point(272, 127);
             this.txtFname.Name = "txtFname";
             this.txtFname.Size = new System.Drawing.Size(100, 26);
@@ -136,6 +147,9 @@
             // 
             // txtLname
             // 
+            this.txtLname.BackColor = System.Drawing.Color.White;
+            this.txtLname.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtLname.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtLname.Location = new System.Drawing.Point(272, 181);
             this.txtLname.Name = "txtLname";
             this.txtLname.Size = new System.Drawing.Size(100, 26);
@@ -143,6 +157,9 @@
             // 
             // txtAge
             // 
+            this.txtAge.BackColor = System.Drawing.Color.White;
+            this.txtAge.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtAge.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtAge.Location = new System.Drawing.Point(272, 238);
             this.txtAge.Name = "txtAge";
             this.txtAge.Size = new System.Drawing.Size(100, 26);
@@ -150,6 +167,9 @@
             // 
             // txtEmail
             // 
+            this.txtEmail.BackColor = System.Drawing.Color.White;
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtEmail.Location = new System.Drawing.Point(272, 291);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(100, 26);
@@ -157,6 +177,9 @@
             // 
             // txtGrade
             // 
+            this.txtGrade.BackColor = System.Drawing.Color.White;
+            this.txtGrade.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtGrade.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtGrade.Location = new System.Drawing.Point(272, 349);
             this.txtGrade.Name = "txtGrade";
             this.txtGrade.Size = new System.Drawing.Size(100, 26);
@@ -164,6 +187,9 @@
             // 
             // txtGovernorate
             // 
+            this.txtGovernorate.BackColor = System.Drawing.Color.White;
+            this.txtGovernorate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtGovernorate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtGovernorate.Location = new System.Drawing.Point(272, 398);
             this.txtGovernorate.Name = "txtGovernorate";
             this.txtGovernorate.Size = new System.Drawing.Size(100, 26);
@@ -171,6 +197,9 @@
             // 
             // txtStreet
             // 
+            this.txtStreet.BackColor = System.Drawing.Color.White;
+            this.txtStreet.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtStreet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtStreet.Location = new System.Drawing.Point(272, 455);
             this.txtStreet.Name = "txtStreet";
             this.txtStreet.Size = new System.Drawing.Size(100, 26);
@@ -178,27 +207,41 @@
             // 
             // btnEdit
             // 
-            this.btnEdit.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnEdit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnEdit.FlatAppearance.BorderSize = 0;
+            this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnEdit.ForeColor = System.Drawing.Color.White;
+            this.btnEdit.UseVisualStyleBackColor = false;
             this.btnEdit.Location = new System.Drawing.Point(154, 532);
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.Size = new System.Drawing.Size(147, 50);
             this.btnEdit.TabIndex = 19;
             this.btnEdit.Text = "Edit my info";
-            this.btnEdit.UseVisualStyleBackColor = true;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // button1
             // 
+            this.button1.BackColor = System.Drawing.Color.White;
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.button1.UseVisualStyleBackColor = false;
             this.button1.Location = new System.Drawing.Point(190, 604);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 31);
             this.button1.TabIndex = 20;
             this.button1.Text = "Back";
-            this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // Edit_Stu_info
             // 
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | Edit Student Info";
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(487, 754);
@@ -220,7 +263,6 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "Edit_Stu_info";
-            this.Text = "Edit Student\'s Info";
             this.ResumeLayout(false);
             this.PerformLayout();
 

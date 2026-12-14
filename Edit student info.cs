@@ -22,6 +22,7 @@ namespace A.X.I.S
         {
             InitializeComponent();
             studentId = sid;
+            this.Load += Edit_Stu_info_Load;
         }
 
 

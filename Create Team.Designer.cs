@@ -63,14 +63,17 @@
             //
             // lblTitle
             //
-            this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.lblTitle.AutoSize = true;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Text = "Create your team";
             //
             // grpMembers
             //
+            this.grpMembers.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpMembers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.grpMembers.Controls.Add(this.lblLeader);
             this.grpMembers.Controls.Add(this.lblHint);
             this.grpMembers.Controls.Add(this.lblMember1);
@@ -96,22 +99,26 @@
             //
             // lblLeader
             //
-            this.lblLeader.AutoSize = true;
             this.lblLeader.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLeader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.lblLeader.AutoSize = true;
             this.lblLeader.Location = new System.Drawing.Point(20, 35);
             this.lblLeader.Name = "lblLeader";
             this.lblLeader.Text = "Team leader:";
             //
             // lblHint
             //
+            this.lblHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(125)))), ((int)(((byte)(145)))));
             this.lblHint.AutoSize = true;
-            this.lblHint.ForeColor = System.Drawing.Color.DimGray;
             this.lblHint.Location = new System.Drawing.Point(20, 75);
             this.lblHint.Name = "lblHint";
             this.lblHint.Text = "Type each member's full name. If two students share it, use the email.";
             //
             // lblMember1
             //
+            this.lblMember1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMember1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblMember1.AutoSize = true;
             this.lblMember1.Location = new System.Drawing.Point(20, 115);
             this.lblMember1.Name = "lblMember1";
@@ -119,6 +126,9 @@
             //
             // txtMember1
             //
+            this.txtMember1.BackColor = System.Drawing.Color.White;
+            this.txtMember1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtMember1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtMember1.Location = new System.Drawing.Point(130, 112);
             this.txtMember1.MaxLength = 100;
             this.txtMember1.Name = "txtMember1";
@@ -128,6 +138,8 @@
             //
             // lblStatus1
             //
+            this.lblStatus1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStatus1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblStatus1.AutoEllipsis = true;
             this.lblStatus1.Location = new System.Drawing.Point(130, 143);
             this.lblStatus1.Name = "lblStatus1";
@@ -135,6 +147,8 @@
             //
             // lblMember2
             //
+            this.lblMember2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMember2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblMember2.AutoSize = true;
             this.lblMember2.Location = new System.Drawing.Point(20, 180);
             this.lblMember2.Name = "lblMember2";
@@ -142,6 +156,9 @@
             //
             // txtMember2
             //
+            this.txtMember2.BackColor = System.Drawing.Color.White;
+            this.txtMember2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtMember2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtMember2.Location = new System.Drawing.Point(130, 177);
             this.txtMember2.MaxLength = 100;
             this.txtMember2.Name = "txtMember2";
@@ -151,6 +168,8 @@
             //
             // lblStatus2
             //
+            this.lblStatus2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStatus2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblStatus2.AutoEllipsis = true;
             this.lblStatus2.Location = new System.Drawing.Point(130, 208);
             this.lblStatus2.Name = "lblStatus2";
@@ -158,6 +177,8 @@
             //
             // lblMember3
             //
+            this.lblMember3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMember3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblMember3.AutoSize = true;
             this.lblMember3.Location = new System.Drawing.Point(20, 245);
             this.lblMember3.Name = "lblMember3";
@@ -165,6 +186,9 @@
             //
             // txtMember3
             //
+            this.txtMember3.BackColor = System.Drawing.Color.White;
+            this.txtMember3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtMember3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtMember3.Location = new System.Drawing.Point(130, 242);
             this.txtMember3.MaxLength = 100;
             this.txtMember3.Name = "txtMember3";
@@ -174,6 +198,8 @@
             //
             // lblStatus3
             //
+            this.lblStatus3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStatus3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblStatus3.AutoEllipsis = true;
             this.lblStatus3.Location = new System.Drawing.Point(130, 273);
             this.lblStatus3.Name = "lblStatus3";
@@ -181,6 +207,8 @@
             //
             // lblMember4
             //
+            this.lblMember4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMember4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblMember4.AutoSize = true;
             this.lblMember4.Location = new System.Drawing.Point(20, 310);
             this.lblMember4.Name = "lblMember4";
@@ -188,6 +216,9 @@
             //
             // txtMember4
             //
+            this.txtMember4.BackColor = System.Drawing.Color.White;
+            this.txtMember4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtMember4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtMember4.Location = new System.Drawing.Point(130, 307);
             this.txtMember4.MaxLength = 100;
             this.txtMember4.Name = "txtMember4";
@@ -197,6 +228,8 @@
             //
             // lblStatus4
             //
+            this.lblStatus4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStatus4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblStatus4.AutoEllipsis = true;
             this.lblStatus4.Location = new System.Drawing.Point(130, 338);
             this.lblStatus4.Name = "lblStatus4";
@@ -206,6 +239,8 @@
             //
             // lblNotes
             //
+            this.lblNotes.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNotes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblNotes.AutoSize = true;
             this.lblNotes.Location = new System.Drawing.Point(20, 380);
             this.lblNotes.Name = "lblNotes";
@@ -213,6 +248,9 @@
             //
             // txtNotes
             //
+            this.txtNotes.BackColor = System.Drawing.Color.White;
+            this.txtNotes.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtNotes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtNotes.Location = new System.Drawing.Point(130, 377);
             this.txtNotes.MaxLength = 255;
             this.txtNotes.Multiline = true;
@@ -222,6 +260,8 @@
             //
             // grpProject
             //
+            this.grpProject.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpProject.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.grpProject.Controls.Add(this.lblProjectName);
             this.grpProject.Controls.Add(this.txtProjectName);
             this.grpProject.Controls.Add(this.lblField);
@@ -239,6 +279,8 @@
             //
             // lblProjectName
             //
+            this.lblProjectName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblProjectName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblProjectName.AutoSize = true;
             this.lblProjectName.Location = new System.Drawing.Point(20, 40);
             this.lblProjectName.Name = "lblProjectName";
@@ -246,6 +288,9 @@
             //
             // txtProjectName
             //
+            this.txtProjectName.BackColor = System.Drawing.Color.White;
+            this.txtProjectName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtProjectName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtProjectName.Location = new System.Drawing.Point(160, 37);
             this.txtProjectName.MaxLength = 100;
             this.txtProjectName.Name = "txtProjectName";
@@ -254,6 +299,8 @@
             //
             // lblField
             //
+            this.lblField.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblField.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblField.AutoSize = true;
             this.lblField.Location = new System.Drawing.Point(20, 90);
             this.lblField.Name = "lblField";
@@ -261,6 +308,9 @@
             //
             // txtField
             //
+            this.txtField.BackColor = System.Drawing.Color.White;
+            this.txtField.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtField.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtField.Location = new System.Drawing.Point(160, 87);
             this.txtField.MaxLength = 50;
             this.txtField.Name = "txtField";
@@ -269,6 +319,8 @@
             //
             // lblType
             //
+            this.lblType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblType.AutoSize = true;
             this.lblType.Location = new System.Drawing.Point(20, 140);
             this.lblType.Name = "lblType";
@@ -276,6 +328,9 @@
             //
             // cmbType
             //
+            this.cmbType.BackColor = System.Drawing.Color.White;
+            this.cmbType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbType.Items.AddRange(new object[] {
             "Hardware",
@@ -288,6 +343,8 @@
             //
             // lblDescription
             //
+            this.lblDescription.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
             this.lblDescription.AutoSize = true;
             this.lblDescription.Location = new System.Drawing.Point(20, 190);
             this.lblDescription.Name = "lblDescription";
@@ -295,6 +352,9 @@
             //
             // txtDescription
             //
+            this.txtDescription.BackColor = System.Drawing.Color.White;
+            this.txtDescription.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
             this.txtDescription.Location = new System.Drawing.Point(160, 187);
             this.txtDescription.MaxLength = 255;
             this.txtDescription.Multiline = true;
@@ -305,26 +365,41 @@
             //
             // btnCreate
             //
+            this.btnCreate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(35)))), ((int)(((byte)(60)))));
+            this.btnCreate.FlatAppearance.BorderSize = 0;
+            this.btnCreate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCreate.ForeColor = System.Drawing.Color.White;
+            this.btnCreate.UseVisualStyleBackColor = false;
             this.btnCreate.Location = new System.Drawing.Point(1170, 610);
             this.btnCreate.Name = "btnCreate";
             this.btnCreate.Size = new System.Drawing.Size(180, 45);
             this.btnCreate.TabIndex = 2;
             this.btnCreate.Text = "Create team";
-            this.btnCreate.UseVisualStyleBackColor = true;
             this.btnCreate.Click += new System.EventHandler(this.btnCreate_Click);
             //
             // btnBack
             //
+            this.btnBack.BackColor = System.Drawing.Color.White;
+            this.btnBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(190)))), ((int)(((byte)(220)))));
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(75)))), ((int)(((byte)(120)))));
+            this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Location = new System.Drawing.Point(20, 610);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(130, 45);
             this.btnBack.TabIndex = 3;
             this.btnBack.Text = "Back";
-            this.btnBack.UseVisualStyleBackColor = true;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             //
             // Create_Team
             //
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "A.X.I.S | Create Team";
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
@@ -335,8 +410,6 @@
             this.Controls.Add(this.btnCreate);
             this.Controls.Add(this.btnBack);
             this.Name = "Create_Team";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Create_Team";
             this.Load += new System.EventHandler(this.Create_Team_Load);
             this.grpMembers.ResumeLayout(false);
             this.grpMembers.PerformLayout();
