@@ -390,20 +390,9 @@ namespace DBapplication
 
         public int AddJudgePhone(int judgeId, string phone)
         {
-            string query = $@"
-        SELECT 
-            T.Team_ID AS [Team ID],
-            T.Leader_SID AS [Leader ID],
-            P.Name AS [Project Name],
-            TR.Fname AS [Supervisor First Name],
-            TR.Lname AS [Supervisor Last Name],
-            TR.Email AS [Supervisor Email],
-            TR.Subject AS [Supervisor Subject]
-        FROM JUDGES J
-        INNER JOIN PROJECT P ON J.PID = P.PID
-        INNER JOIN TEAM T ON P.Team_ID = T.Team_ID
-        INNER JOIN TEACHER TR ON T.Supervisor_TID = TR.TID
-        WHERE J.JID = {judgeId};";
+            string query = "INSERT INTO JUDGE_PHONE (JID, Phone) VALUES (" + judgeId + ", '" + phone.Trim().Replace("'", "''") + "');";
+            return dbMan.ExecuteNonQuery(query);
+        }
 
         public DataTable GetStudent(int sid)
         {
@@ -441,17 +430,18 @@ namespace DBapplication
 
         public DataTable GetFullSchedule()
         {
-            string query = $@"
-        SELECT 
-            JID AS [Judge ID],
-            FName AS [First Name],
-            Lname AS [Supervisor First Name],
-            TR.Lname AS [Last Name],
-            Email ,
-            Field ,
-            Degree 
-        FROM JUDGE
-        WHERE JID = {judgeId};";
+            string query =
+                "SELECT DISTINCT S.Team_ID AS [Team], P.Name AS [Project], "
+              + "S.Building AS [Building], S.[Floor] AS [Floor], S.Hall_No AS [Hall], "
+              + "S.[Date] AS [Date], S.Time_Slot AS [Time], SC.Name AS [School] "
+              + "FROM SCHEDULE S "
+              + "JOIN TEAM T ON T.Team_ID = S.Team_ID "
+              + "JOIN STUDENT L ON L.SID = T.Leader_SID "
+              + "JOIN SCHOOL SC ON SC.CEEB = L.School_CEEB "
+              + "LEFT JOIN PROJECT P ON P.Team_ID = S.Team_ID "
+              + "ORDER BY [Date], [Time], [Team];";
+            return dbMan.ExecuteReader(query);
+        }
 
         public DataTable GetJudgesOfStudentTeam(int sid)
         {
@@ -464,20 +454,84 @@ namespace DBapplication
               + "ORDER BY J.JID;";
             return dbMan.ExecuteReader(query);
         }
-        public DataTable GetFullSchedule(int judgeId)
-        {
-            string query = $@"
-            SELECT 
-                S.Team_ID ,
-                S.Building,
-                S.Floor,
-                S.Hall_No AS ,
-                S.Date,
-                S.Time_Slot AS 
-            FROM SCHEDULE S
-            INNER JOIN JUDGE J ON S.JID = J.JID
-             WHERE J.JID = {judgeId};";
 
+        public DataTable GetTeamsJudgesForTeacher(int tid)
+        {
+            string query =
+                "SELECT DISTINCT T.Team_ID, P.Name AS ProjectName, "
+              + "J.JID, J.Fname, J.Lname, J.Field, J.Email, J.Degree "
+              + "FROM TEAM T "
+              + "LEFT JOIN PROJECT P ON P.Team_ID = T.Team_ID "
+              + "LEFT JOIN SCHEDULE S ON S.Team_ID = T.Team_ID "
+              + "LEFT JOIN JUDGE J ON J.JID = S.JID "
+              + "WHERE T.Supervisor_TID = " + tid + " "
+              + "ORDER BY T.Team_ID, J.JID;";
+
+            DataTable raw = dbMan.ExecuteReader(query);
+            if (raw == null) return null;
+
+            DataTable result = new DataTable();
+            result.Columns.Add("Team", typeof(int));
+            result.Columns.Add("Project", typeof(string));
+            result.Columns.Add("Judge1", typeof(string));
+            result.Columns.Add("Judge2", typeof(string));
+            result.Columns.Add("Judge3", typeof(string));
+
+            DataRow current = null;
+            int currentTeam = -1;
+            int judgeCount = 0;
+
+            foreach (DataRow r in raw.Rows)
+            {
+                int team = Convert.ToInt32(r["Team_ID"]);
+
+                if (current == null || team != currentTeam)
+                {
+                    current = result.NewRow();
+                    current["Team"] = team;
+                    current["Project"] = r["ProjectName"].ToString();
+                    result.Rows.Add(current);
+                    currentTeam = team;
+                    judgeCount = 0;
+                }
+
+                if (r["JID"] != DBNull.Value && judgeCount < 3)
+                {
+                    judgeCount++;
+                    current["Judge" + judgeCount] =
+                        r["Fname"] + " " + r["Lname"] + Environment.NewLine
+                      + r["Field"] + Environment.NewLine
+                      + r["Email"] + Environment.NewLine
+                      + r["Degree"];
+                }
+            }
+
+            return result;
+        }
+
+        public int GetTeamIdOfStudent(int sid)
+        {
+            string query = "SELECT Team_ID FROM STUDENT WHERE SID = " + sid + ";";
+            object result = dbMan.ExecuteScalar(query);
+            if (result == null || result == DBNull.Value) return 0;
+            return Convert.ToInt32(result);
+        }
+
+        public bool IsLeader(int sid)
+        {
+            string query = "SELECT COUNT(*) FROM TEAM WHERE Leader_SID = " + sid + ";";
+            return (int)dbMan.ExecuteScalar(query) > 0;
+        }
+
+        public DataTable GetTeamMembers(int teamId)
+        {
+            string query =
+                "SELECT Fname + ' ' + Lname AS [Name], Email AS [Email] "
+              + "FROM STUDENT "
+              + "WHERE Team_ID = " + teamId + " "
+              + "ORDER BY SID;";
+            return dbMan.ExecuteReader(query);
+        }
 
         public DataTable GetSupervisor(int sid)
         {
@@ -491,6 +545,7 @@ namespace DBapplication
               + "WHERE ST.SID = " + sid + " "
               + "ORDER BY TP.Phone;";
             return dbMan.ExecuteReader(query);
+        }
 
         public DataTable GetProjectOfStudent(int sid)
         {
@@ -568,10 +623,303 @@ namespace DBapplication
               + "AND EXISTS (SELECT 1 FROM TEAM WHERE Leader_SID = " + leaderSid + ");";
             return dbMan.ExecuteNonQuery(query);
         }
-    }
-}
+
+        public int RemoveMemberFromTeam(int leaderSid, int memberSid)
+        {
+            string query =
+                "UPDATE STUDENT SET Team_ID = NULL "
+              + "WHERE SID = " + memberSid + " AND SID <> " + leaderSid + " "
+              + "AND Team_ID = (SELECT Team_ID FROM TEAM WHERE Leader_SID = " + leaderSid + ");";
+            return dbMan.ExecuteNonQuery(query);
+        }
+
+        public int CreateTeam(int leaderSid, List<int> memberSids, string notes,
+                              string name, string field, string type, string description)
+        {
+            string ids = leaderSid.ToString();
+            if (memberSids.Count > 0) ids += ", " + string.Join(", ", memberSids);
+            int count = memberSids.Count + 1;
+
+            string checkQuery =
+                "SELECT COUNT(*) FROM STUDENT "
+              + "WHERE SID IN (" + ids + ") AND Team_ID IS NULL "
+              + "AND School_CEEB = (SELECT School_CEEB FROM STUDENT WHERE SID = " + leaderSid + ");";
+            if (Convert.ToInt32(dbMan.ExecuteScalar(checkQuery)) != count) return 0;
+
+            int teamId = Convert.ToInt32(dbMan.ExecuteScalar("SELECT ISNULL(MAX(Team_ID), 0) + 1 FROM TEAM;"));
+            int projectId = Convert.ToInt32(dbMan.ExecuteScalar("SELECT ISNULL(MAX(PID), 0) + 1 FROM PROJECT;"));
+
+            string teamQuery =
+                "INSERT INTO TEAM (Team_ID, Leader_SID, Notes) "
+              + "VALUES (" + teamId + ", " + leaderSid + ", " + SqlText(notes) + ");";
+            if (dbMan.ExecuteNonQuery(teamQuery) == 0) return 0;
+
+            string studentQuery = "UPDATE STUDENT SET Team_ID = " + teamId + " WHERE SID IN (" + ids + ");";
+            string projectQuery =
+                "INSERT INTO PROJECT (PID, Name, Field, Type, Team_ID, Description) "
+              + "VALUES (" + projectId + ", " + SqlText(name) + ", " + SqlText(field) + ", " + SqlText(type) + ", "
+              + teamId + ", " + SqlText(description) + ");";
+
+            if (dbMan.ExecuteNonQuery(studentQuery) == 0 || dbMan.ExecuteNonQuery(projectQuery) == 0)
+            {
+                dbMan.ExecuteNonQuery("UPDATE STUDENT SET Team_ID = NULL WHERE Team_ID = " + teamId + ";");
+                dbMan.ExecuteNonQuery("DELETE FROM PROJECT WHERE Team_ID = " + teamId + ";");
+                dbMan.ExecuteNonQuery("DELETE FROM TEAM WHERE Team_ID = " + teamId + ";");
+                return 0;
+            }
 
             return teamId;
         }
+        public int AssignTeacherToTeam(int teamId, int teacherId)
+
+        {
+
+            string query = $@"
+
+UPDATE TEAM
+
+SET Supervisor_TID = {teacherId}
+
+WHERE Team_ID = {teamId} AND Supervisor_TID IS NULL;";
+
+
+
+            return dbMan.ExecuteNonQuery(query);
+
+        }
+        public DataTable GetUnassignedTeams()
+
+        {
+
+            string query = @"
+
+SELECT
+
+T.Team_ID
+
+FROM TEAM T
+
+WHERE T.Supervisor_TID IS NULL;";
+
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+
+        public int UpdateTeamNotes(int teacherId, int teamId, string Note)
+
+        {
+
+            string safeNote = Note.Replace("'", "''");
+
+
+
+            string query = $@"
+
+UPDATE TEAM
+
+SET Notes = {Note}
+
+WHERE Supervisor_TID = {teacherId} AND Team_ID = {teamId};";
+
+
+
+            return dbMan.ExecuteNonQuery(query);
+
+        }
+
+        public DataTable GetTeacherInfo(int teacherId)
+
+        {
+
+            string query = $@"
+
+SELECT
+
+TID AS [Teacher ID],
+
+Fname AS [First Name],
+
+Lname AS [Last Name],
+
+TR.Lname AS [Last Name],
+
+Email ,
+
+Subject
+
+FROM TEACHER
+
+WHERE TID = {teacherId};";
+
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+
+        public DataTable GetTeacherTeamsJudgesInfo(int teacherId)
+
+        {
+
+            string query = $@"
+
+SELECT
+
+T.Team_ID AS [Team ID],
+
+S.Fname AS [Leader First Name],
+
+S.Lname AS [Leader Last Name],
+
+J.Fname AS [Judge First Name],
+
+J.Lname AS [Judge Last Name],
+
+JG.Email AS [Judge Email],
+
+JG.Field AS [Judge Field],
+
+JG.Degree AS [Judge Degree],
+
+
+FROM TEAM T
+
+INNER JOIN STUDENT S ON T.Leader_SID = S.SID
+
+INNER JOIN JUDGES JS ON P.PID = JS.PID
+
+INNER JOIN JUDGE JG ON JS.JID = JG.JID
+
+WHERE T.Supervisor_TID = {teacherId};";
+
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+        public DataTable GetTeamsProjects(int teacherId)
+
+        {
+
+            string query = $@"
+
+SELECT
+
+T.Team_ID AS [Team ID],
+
+P.Name AS [Project Name],
+
+P.Field AS [Project Field],
+
+P.Type AS [Project Type],
+
+JS.Grade,
+
+JS.Rank,
+
+JS.Feedback
+
+FROM TEAM T
+
+INNER JOIN PROJECT P ON T.Team_ID = P.Team_ID
+
+INNER JOIN JUDGES JS ON P.PID = JS.PID
+
+WHERE T.Supervisor_TID = {teacherId};";
+
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+
+        public DataTable GetTeacherTeams(int teacherId)
+
+        {
+
+            string query = $@"
+
+SELECT
+
+T.Team_ID AS [Team ID],
+
+S.Fname AS [Leader First Name],
+
+S.Lname AS [Leader Last Name],
+
+P.Name AS [Project Name]
+
+FROM TEAM T
+
+INNER JOIN STUDENT S ON T.Leader_SID = S.SID
+
+LEFT JOIN PROJECT P ON T.Team_ID = P.Team_ID
+
+WHERE T.Supervisor_TID = {teacherId};";
+
+
+
+            return dbMan.ExecuteReader(query);
+
+        }
+        public int UpdateTeacherInfo(int teacherId, string email, string subject, string fname, string lname)
+
+        {
+
+            string emailVal = string.IsNullOrWhiteSpace(email) ? "NULL" : $"'{email.Replace("'", "''")}'";
+
+            string subjectVal = string.IsNullOrWhiteSpace(subject) ? "NULL" : $"'{subject.Replace("'", "''")}'";
+
+            string fnameVal = string.IsNullOrWhiteSpace(fname) ? "NULL" : $"'{fname.Replace("'", "''")}'";
+
+            string lnameVal = string.IsNullOrWhiteSpace(lname) ? "NULL" : $"'{lname.Replace("'", "''")}'";
+
+
+
+
+
+            string query = $@"
+
+          UPDATE TEACHER
+
+          SET Email = {emailVal},
+
+          Subject = {subjectVal},
+
+Fname={fnameVal},
+
+Lname={lnameVal}
+
+WHERE TID = {teacherId};";
+
+
+
+            return dbMan.ExecuteNonQuery(query);
+
+        }
+
+        public int AddTeacherPhone(int teacherId, string phone)
+
+        {
+
+            string safePhone = phone.Replace("'", "''").Trim();
+
+
+
+            string query = $@"
+
+        INSERT INTO TEACHER_PHONE (TID, Phone)
+
+        VALUES ({teacherId}, '{safePhone}');";
+
+
+
+            return dbMan.ExecuteNonQuery(query);
+
+        }
+
+
     }
 }

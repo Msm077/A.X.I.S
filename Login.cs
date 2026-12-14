@@ -72,11 +72,8 @@ namespace A.X.I.S
                     next = new Students(user.Id);
                     break;
                 case "Teacher":
-                    MessageBox.Show("Welcome! The " + user.Role + " portal is coming soon.",
-                        "A.X.I.S",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    return;
+                    next = new Teacher(user.Id);
+                    break;
 
                 default:
                     return;
